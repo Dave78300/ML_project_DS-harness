@@ -1,7 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"/>
 <title>DS-Harness Oral Presentation</title>
 <style>
   @page { size: 1280px 720px; margin: 0; }
@@ -73,317 +74,659 @@
   .big { font-size: 96px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
   .fam .pct { font-size: 64px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
   .delta { font-family: var(--mono); font-size: 13px; margin-top: 10px; }
-</style>
-</head>
-<body>
 
+  /* Soutenance v1: typography and spacing on reviewed slides only. */
+  .slide:nth-of-type(9) .soft { padding: 18px 22px; }
+  .slide:nth-of-type(9) .soft .ttl { font-size: 17px !important; }
+  .slide:nth-of-type(9) .soft .small { font-size: 14.5px; }
+  .slide:nth-of-type(11) table.t.tight td { padding: 6px 10px; font-size: 14.2px; }
+  .slide:nth-of-type(11) table.t.tight th { font-size: 12.3px; padding: 7px 10px; }
+  .slide:nth-of-type(11) table.t tr.sep td { font-size: 11.2px; padding: 3px 10px; }
+  .slide:nth-of-type(11) table.t tr.milestone td { font-weight: 650; background:#f1f5f9; }
+  .revised-eval .evaluation-stage { min-height:128px; padding:13px 15px; }
+  .revised-eval .evaluation-stage .ttl { font-size:18px; margin:4px 0; }
+  .revised-eval .evaluation-stage .txt { font-size:14px; line-height:1.37; }
+  .revised-eval .t td { font-size:14px; padding:8px 5px; }
+  .auditbar { display:flex; height:18px; overflow:hidden; border-radius:5px; background:#e2e8f0; }
+  .audit-correct { background:#16a34a; } .audit-wrong { background:#dc2626; } .audit-abstain { background:#cbd5e1; }
+  .auditlabels { display:flex; gap:14px; justify-content:space-between; margin-top:10px; flex-wrap:wrap; font-size:12.5px; color:#334155; }
+  .auditlabels span { white-space:nowrap; } .auditlabels .dot { display:inline-block; width:8px; height:8px; margin-right:4px; border-radius:100%; }
+  .audit-kpi { color:#b91c1c; font-weight:800; font-size:25px; margin-top:16px; }
+  .audit-kpi span { color:#334155; font-size:13px; font-weight:500; }
+  .revised-failures .failure-count { text-align:center; padding:16px 18px; }
+  .revised-failures .failure-count .count { font-size:40px; font-weight:750; line-height:1.1; margin:7px 0; }
+
+
+  /* V2: visually scoped edits to slides 9, 10 and 11 only. */
+  .v2-patch-grid {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+  .v2-patch-col {background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .v2-execution {border-top:5px solid var(--blue)} .v2-interpretation{border-top:5px solid var(--teal)}
+  .v2-patch-header {display:flex;flex-direction:column;gap:6px;padding:17px 24px 12px;border-bottom:1px solid var(--line)}
+  .v2-patch-header strong{font-size:21px;color:var(--ink)}
+  .v2-patch-entry {display:flex;gap:16px;align-items:flex-start;padding:13px 22px 13px 24px;min-height:75px;border-bottom:1px solid #eef2f7}
+  .v2-patch-entry:last-child{border-bottom:0}
+  .v2-patch-num{font:700 14px var(--mono);color:#94a3b8;min-width:28px;padding-top:2px}
+  .v2-patch-entry b{font-size:16px;color:var(--ink)}
+  .v2-patch-entry p{font-size:14px;line-height:1.36;color:#475569;margin-top:3px}
+  .v2-patch-example{display:grid;grid-template-columns:210px 300px 1fr;align-items:center;gap:16px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:8px;padding:14px 22px}
+  .v2-patch-example-label{font:700 11px var(--mono);color:#1d4ed8;text-transform:uppercase;line-height:1.4}
+  .v2-patch-example-rule{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:19px;color:#0f172a}
+  .v2-patch-example-rule code{font-size:16px}.v2-patch-example-rule b{color:#1d4ed8;font-size:23px}
+  .v2-patch-example p{font-size:14px;line-height:1.34;color:#334155}
+
+  .v2-eval-stages {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .v2-eval-stage {background:#fff;border:1px solid var(--line);border-radius:7px;padding:13px 16px;min-height:118px}
+  .v2-eval-stage-private{background:#eff6ff;border-color:#bfdbfe}
+  .v2-eval-stage>div+div{margin-top:7px}
+  .v2-eval-stage strong{display:block;color:var(--ink);font-size:22px;margin-bottom:3px}
+  .v2-eval-stage span{display:block;font-size:13.8px;line-height:1.34;color:#475569}
+  .v2-eval-main {display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .v2-eval-panel{background:white;border:1px solid var(--line);border-radius:8px;padding:19px 22px;min-height:290px}
+  .v2-eval-audit{border-color:#fca5a5;background:#fffafb}
+  .v2-eval-panel h2{font-size:19px;line-height:1.2;margin:7px 0 14px;color:var(--ink)}
+  .v2-eval-result{display:flex;align-items:baseline;gap:13px}
+  .v2-eval-result strong{font-size:35px;font-weight:750;letter-spacing:-.03em;color:var(--ink)}
+  .v2-eval-result strong span{font-size:20px;color:var(--mute);font-weight:550}
+  .v2-eval-result>span{font-size:14px;color:var(--mute)}
+  .v2-eval-result-note{font-size:14px;margin-top:7px;color:#475569}
+  .v2-eval-divider{border-top:1px solid #e2e8f0;margin:15px 0 9px}
+  .v2-eval-stat{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13.6px;color:#475569}
+  .v2-eval-stat b{white-space:nowrap;font:700 13.2px var(--mono);color:#0f172a}
+  .v2-eval-subnote{margin-top:10px;font-size:12px;line-height:1.4;color:#64748b}
+  .v2-eval-audit-bar{height:21px;display:flex;overflow:hidden;border-radius:5px;margin:17px 0 12px}
+  .v2-eval-legend{display:flex;justify-content:space-between;gap:6px;font-size:13px;color:#475569;flex-wrap:wrap}
+  .v2-eval-legend span{white-space:nowrap}.v2-eval-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+  .v2-eval-error-rate{display:flex;align-items:center;gap:19px;margin-top:23px;color:#334155}
+  .v2-eval-error-rate strong{font-size:33px;color:#b91c1c;letter-spacing:-.03em;white-space:nowrap}
+  .v2-eval-error-rate span{font-size:13.5px;line-height:1.37}
+  .v2-eval-audit-note{font-size:12.5px;color:#64748b;line-height:1.37;margin-top:15px}
+  .v2-eval-takeaway{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:7px;padding:15px 19px;display:flex;align-items:center;gap:18px}
+  .v2-eval-takeaway .lbl{color:#475569;min-width:90px}
+  .v2-eval-takeaway strong{font-size:15px;line-height:1.35;color:#0f172a}
+
+  .v2-score-table-wrap{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  table.v2-scoretable{width:100%;border-collapse:collapse;table-layout:fixed}
+  .v2-scoretable th{font:700 12.3px var(--mono);text-align:right;color:#475569;background:#f1f5f9;border-bottom:2px solid #cbd5e1;padding:12px 15px}
+  .v2-scoretable th span{font-weight:500;color:#64748b}
+  .v2-scoretable th:first-child{text-align:left;width:20%}
+  .v2-scoretable th:nth-child(2){width:17%}.v2-scoretable th:nth-child(3){width:17%}.v2-scoretable th:nth-child(4){width:15%}.v2-scoretable th:nth-child(5){width:15%}.v2-scoretable th:nth-child(6){width:16%}
+  .v2-scoretable td{padding:7px 15px;border-bottom:1px solid #f1f5f9;text-align:right;font-size:14.5px;line-height:1.18;color:#334155;font-variant-numeric:tabular-nums}
+  .v2-scoretable tbody>tr:last-child td{border-bottom:0}
+  .v2-scoretable td:first-child{text-align:left}
+  .v2-scoretable td.version{font:700 14px var(--mono);color:#0f172a}
+  .v2-scoretable td.score{font-weight:700;color:#0f172a}
+  .v2-scoretable tr.v2-score-phase td{background:#f1f5f9;color:#64748b;text-align:left;border-bottom:0;padding:5px 15px;font:700 10.5px var(--mono);letter-spacing:.025em}
+  .v2-scoretable tr.milestone td{background:#f8fafc;font-weight:600}
+  .v2-scoretable tr.non-retained td{color:#64748b;background:#fafafa}
+  .v2-scoretable tr.non-retained td.version{color:#64748b}
+  .v2-notretained{font-size:10px;color:#94a3b8;font-weight:400}
+  .v2-scoretable tr.champion td{background:#dbeafe;color:#1d4ed8;font-weight:800;border-top:2px solid #60a5fa;font-size:15px}
+  .v2-score-insight{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .v2-score-insight>div{border:1px solid var(--line);border-left:4px solid #0d9488;border-radius:6px;padding:10px 15px;background:#fff}
+  .v2-score-insight>div+div{border-left-color:#2563eb}
+  .v2-score-insight p{font-size:13.6px;color:#334155;line-height:1.35;margin-top:5px}
+  .v2-score-footnote{font-size:12px;color:#64748b;line-height:1.35}
+  .v2-scoretable tbody td{padding-top:5px;padding-bottom:5px}
+  .v2-scoretable tr.v2-score-phase td{padding-top:4px;padding-bottom:4px}
+
+/* V3: changements localisés aux slides 11, 13 et 14. Le reste reste inchangé. */
+.v3-scores .v2-scoretable tr.milestone td {
+  background:#eff6ff; color:#1e40af; font-weight:700; border-bottom:1px solid #dbeafe;
+}
+.v3-scores .v2-scoretable tr.milestone td.version {
+  box-shadow:inset 5px 0 #2563eb; padding-left:17px; color:#1d4ed8;
+}
+.v3-scores .v2-scoretable tr.non-retained td {
+  background:#fff7ed; color:#7c2d12; border-bottom:1px solid #fed7aa;
+}
+.v3-scores .v2-scoretable tr.non-retained td.version {
+  box-shadow:inset 5px 0 #d97706; padding-left:17px; color:#9a3412; font-weight:800;
+}
+.v3-scores .v2-scoretable tr.champion td {
+  background:#dbeafe; color:#1e40af; border-top:2px solid #60a5fa; border-bottom:1px solid #93c5fd;
+}
+.v3-scores .v2-scoretable tr.champion td.version {
+  box-shadow:inset 5px 0 #1d4ed8; padding-left:17px;
+}
+.v3-negative table.t td{font-size:15.2px;line-height:1.35;padding:9px 7px}
+.v3-negative table.t th{font-size:12.2px;padding:10px 7px}
+.v3-negative .v3-lessons{display:flex;flex-direction:column;gap:14px}
+.v3-negative .v3-lesson{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:8px;padding:17px 19px}
+.v3-negative .v3-lesson.bad{border-left-color:#dc2626;background:#fffafb}
+.v3-negative .v3-lesson .v3-lesson-title{font-size:21px;font-weight:760;line-height:1.13;color:#0f172a;margin:9px 0 7px}
+.v3-negative .v3-lesson p{font-size:14.5px;line-height:1.43;color:#334155}
+.v3-negative .v3-lesson-bottom{font-size:13.6px;line-height:1.42;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:7px;padding:13px 15px}
+.v3-failures .v3-audit-reference{font-size:17px;line-height:1.36;color:#334155;margin-top:10px}
+.v3-failures .v3-audit-reference strong{color:#991b1b}
+.v3-failures .v3-failure-lesson{font-size:14.8px;line-height:1.4;color:#64748b;margin-top:14px}
+.v3-failures .v3-bottom-line{padding:10px 20px;text-align:center;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:7px;color:#334155;font-size:14px}
+
+
+/* V5: lisibilite des seules slides 3, 10 et 11. */
+.v5-history .v5-chart{margin-top:16px}
+.v5-history .v5-chart svg{width:1152px;height:283px;display:block}
+.v5-history .v5-phases{display:grid;grid-template-columns:0.88fr 1.28fr 1.49fr;gap:15px;margin-top:12px}
+.v5-history .v5-phase{border:1px solid var(--line);border-radius:8px;background:#fff;min-height:120px;padding:15px 19px}
+.v5-history .v5-phase.phase1{border-top:5px solid #b91c1c}
+.v5-history .v5-phase.phase2{border-top:5px solid #0f766e}
+.v5-history .v5-phase.phase3{border-top:5px solid #2563eb}
+.v5-history .v5-phase .lbl{font-size:12px}
+.v5-history .v5-phase .v5-value{font-size:24px;font-weight:780;line-height:1.1;margin-top:8px;color:#0f172a;white-space:nowrap;letter-spacing:-.03em}
+.v5-history .v5-phase .v5-value span{font-size:14.5px;color:#475569;font-weight:650;letter-spacing:0}
+.v5-history .v5-phase p{font-size:15.5px;line-height:1.32;color:#334155;margin-top:7px}
+.v5-history .v5-vocabulary{font-size:14.5px;line-height:1.35;color:#334155;margin-top:12px}
+.v5-history .v5-mini-note{font-size:12.5px;line-height:1.25;color:#64748b;margin-top:5px}
+.v5-eval .v2-eval-stage strong{font-size:24.5px}
+.v5-eval .v2-eval-stage span{font-size:15px}
+.v5-eval .v2-eval-result strong{font-size:40px}
+.v5-eval .v2-eval-result strong span{font-size:22px}
+.v5-eval .v2-eval-result-note{font-size:15px}
+.v5-eval .v2-eval-stat{font-size:14px}
+.v5-eval .v2-eval-stat b{font-size:14px}
+.v5-eval .v2-eval-legend{font-size:14.5px}
+.v5-eval .v2-eval-error-rate strong{font-size:39px}
+.v5-eval .v2-eval-error-rate span{font-size:15px}
+.v5-eval .v2-eval-subnote{font-size:12.8px}
+.v5-eval .v2-eval-audit-note{font-size:13px}
+.v5-eval .v2-eval-takeaway strong{font-size:16.5px}
+.v5-scores .body{padding-top:15px!important;gap:11px!important}
+.v5-scores .v2-scoretable th{font-size:13.6px;padding:11px 11px}
+.v5-scores .v2-scoretable th span{font-size:12px}
+.v5-scores .v2-scoretable td{font-size:16.5px;padding:5.7px 12px;line-height:1.13}
+.v5-scores .v2-scoretable td.version{font-size:16px}
+.v5-scores .v2-scoretable tr.milestone td,.v5-scores .v2-scoretable tr.non-retained td{font-size:18px;font-weight:730}
+.v5-scores .v2-scoretable tr.champion td{font-size:19px;font-weight:820}
+.v5-scores .v2-scoretable tr.v2-score-phase td{font-size:11.5px;padding:4px 12px;line-height:1.15}
+.v5-scores .v2-notretained{font-size:11.5px;letter-spacing:0}
+.v5-scores .v2-score-insight>div{padding:9px 14px}
+.v5-scores .v2-score-insight p{font-size:14.6px;margin-top:4px}
+.v5-scores .v2-score-footnote{font-size:12.5px;line-height:1.2}
+</style>
+<style>
+/* Overlay below is only used on screen. Printing always yields every complete original V5 slide. */
+#presenterBar, #helpDialog { display:none; }
+@media screen {
+ body.presentation-active { overflow:hidden; background:#0b1120; }
+ body.presentation-active #presentationViewport { position:fixed; inset:0 0 64px 0; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#0b1120; }
+ body.presentation-active #presentationStage { position:relative; flex-shrink:0; width:1280px; height:720px; transform-origin:center center; }
+ body.presentation-active section.slide { position:absolute; inset:0; margin:0; display:none; page-break-after:auto; box-shadow:0 10px 40px rgba(0,0,0,.45); }
+ body.presentation-active section.slide.active-slide { display:flex; }
+ body.presentation-active section.slide [data-anim] { transition:opacity .22s ease,filter .22s ease; }
+ body.presentation-active .presenter-prompt { position:absolute; display:flex; align-items:center; justify-content:center; text-align:center; border:2px dashed #cbd5e1; border-radius:12px; padding:24px 28px; color:#334155; background:#fff; font:650 24px/1.35 Inter,system-ui,sans-serif; box-shadow:0 6px 26px #0f172a0b; }
+ body.presentation-active section.slide:nth-of-type(10) .presenter-prompt { left:235px; top:360px; width:810px; min-height:125px; }
+ body.presentation-active section.slide:nth-of-type(13) .presenter-prompt { left:760px; top:322px; width:435px; min-height:210px; font-size:22px; }
+ body.presentation-active section.slide:nth-of-type(14) .presenter-prompt { left:245px; top:374px; width:790px; min-height:135px; }
+ body.presentation-active section.slide .anim-hidden { opacity:0!important; visibility:hidden!important; pointer-events:none; }
+ body.presentation-active section.slide .anim-muted { opacity:.14!important; filter:grayscale(.45); }
+ body.presentation-active section.slide .anim-focused { filter:drop-shadow(0 0 4px rgba(37,99,235,.10)); }
+ body.presentation-active #presenterBar { position:fixed; bottom:0; left:0; width:100%; min-height:64px; display:flex; justify-content:center; align-items:center; gap:12px; color:#e2e8f0; z-index:999; background:#10192d; border-top:1px solid #293650; padding:8px 18px; font:500 13px system-ui,sans-serif; }
+ body.presentation-active #presenterBar button { appearance:none; border:1px solid #455572; border-radius:7px; color:#fff; font:600 13px system-ui,sans-serif; background:#213250; cursor:pointer; padding:9px 13px; white-space:nowrap; }
+ body.presentation-active #presenterBar button:hover { background:#294875; }
+ body.presentation-active #presenterBar button:disabled { opacity:.32; cursor:default; }
+ body.presentation-active #slideCounter { font:700 13px ui-monospace,monospace; white-space:nowrap; }
+ body.presentation-active #stepCaption { min-width:190px; text-align:center; font:500 12px system-ui,sans-serif; color:#d5e0f2; }
+ body.presentation-active #helpDialog:not([hidden]) { position:fixed; z-index:1001; inset:0; display:flex; align-items:center; justify-content:center; background:#071121c9; }
+ body.presentation-active #helpDialog .help-card { width:min(600px,90vw); padding:25px; border-radius:12px; background:#fff; color:#172033; font:15px/1.5 system-ui,sans-serif; box-shadow:0 15px 70px #0008; }
+ body.presentation-active #helpDialog h2 { font-size:23px; margin-bottom:12px; }
+ body.presentation-active #helpDialog p { margin:9px 0; }
+ body.presentation-active #helpDialog button { cursor:pointer; margin-top:12px; border:0; border-radius:7px; padding:10px 16px; background:#1d4ed8; color:#fff; font-weight:650; }
+ @media (max-width:760px) {
+  body.presentation-active #presenterBar { gap:5px; padding:6px; }
+  body.presentation-active #presenterBar button { font-size:11px; padding:7px 8px; }
+  body.presentation-active #stepCaption { display:none; }
+  body.presentation-active #slideCounter { font-size:11px; }
+  body.presentation-active #btnFull { display:none; }
+ }
+}
+@media print {
+ html, body { background:#fff!important; overflow:visible!important; }
+ #presentationViewport { display:block!important; position:static!important; height:auto!important; width:auto!important; overflow:visible!important; background:transparent!important; }
+ #presentationStage { display:block!important; position:static!important; transform:none!important; width:auto!important; height:auto!important; }
+ #presentationStage section.slide, #presentationStage section.slide.active-slide { display:flex!important; position:relative!important; opacity:1!important; visibility:visible!important; }
+ #presentationStage .anim-hidden, #presentationStage .anim-muted, #presentationStage .anim-focused { opacity:1!important; visibility:visible!important; filter:none!important; transform:none!important; }
+ .presenter-prompt { display:none!important; }
+ #presenterBar, #helpDialog { display:none!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+ body.presentation-active section.slide [data-anim] { transition:none; }
+}
+</style><meta content="width=device-width, initial-scale=1.0" name="viewport"/></head>
+<body>
 <!-- 1. TITRE -->
-<section class="slide dark">
-  <div><span class="pill">// ML-ARENA_CHALLENGE_194</span> <span class="m" style="color:#64748b;font-size:12.5px;margin-left:10px">SYS.ORAL_2027-01-06</span> <span class="m" style="color:#e2e8f0;font-size:12.5px;font-weight:700;margin-left:10px">ÉQUIPE : Merge_conflict</span></div>
-  <h1 style="font-size:56px;line-height:1.08;margin-top:40px;color:#f8fafc;max-width:1000px">DS-Harness : Agent Rule-First avec Fallback LLM</h1>
-  <p style="font-size:21px;color:#94a3b8;margin-top:24px;max-width:860px;line-height:1.45">Résolution déterministe ciblée, règles croisées &amp; génération Python supervisée sur Qwen2.5-Coder-1.5B</p>
-  <div style="flex:1"></div>
-  <div style="border-top:1px solid var(--dline);padding-top:26px" class="grid4">
-    <div class="kpi" style="border-color:#1e3a8a;background:#0f1d3a"><div class="lbl" style="color:#60a5fa">Meilleur jalon · v10</div><div class="v" style="color:#fff">97.5 % <small>(117/120)</small></div></div>
-    <div class="kpi"><div class="lbl">Premier jalon · v1</div><div class="v">51.7 % <small>(62/120)</small></div></div>
-    <div class="kpi"><div class="lbl">Freeze · fin de projet</div><div class="v">2027-01-04</div></div>
-    <div class="kpi"><div class="lbl">Évaluation oral</div><div class="v">2027-01-06 <small>9h–12h</small></div></div>
-  </div>
-  <div class="foot"><span>DS-HARNESS // Merge_conflict // agent/agent_v10.py</span><span>01 / 15</span></div>
-</section>
 
 <!-- 2. EXIGENCES -->
-<section class="slide">
-  <div class="head"><div><div class="tag">[ SYS.01 // CADRE &amp; CONTRAINTES ]</div><h1>Exigences du Challenge ML-Arena</h1></div><span class="chip">120 TASKS PRIVATE</span></div>
-  <div class="body">
-    <div class="grid2" style="gap:22px">
-      <div class="card"><div class="lbl blue">OBJ.01</div><div class="ttl">Réponse numérique unique</div><div class="txt">Métrique stricte avec tolérance décimale (1.5 × 10<sup>−n</sup>) pour n décimales demandées.</div></div>
-      <div class="card"><div class="lbl teal">OBJ.02</div><div class="ttl">Modèle embarqué local</div><div class="txt">Modèle de ~1.5B paramètres (Qwen2.5-Coder) chargé via <code>dsh.load_llm</code>, zéro réseau.</div></div>
-      <div class="card"><div class="lbl amber">OBJ.03</div><div class="ttl">Budget temps strict</div><div class="txt">40 s par lot de 8 tâches (5 s par problème), 15 appels. Un dépassement fait échouer le déploiement.</div></div>
-      <div class="card"><div class="lbl red">OBJ.04</div><div class="ttl">Isolation matérielle</div><div class="txt">3 vCPUs et 3 GiB de RAM, sans GPU ni possibilité de dépassement.</div></div>
-    </div>
-    <div class="grid3" style="margin-top:26px">
-      <div class="soft"><span class="lbl blue">No files · 45</span><div class="small" style="margin-top:6px">Arithmétique, pourcentages, croissance, dates, probabilités, problèmes</div><div class="m" style="font-size:11.5px;color:var(--ink);margin-top:8px;line-height:1.4">« A savings account starts at 5000 euros and earns 4% per year… How much interest has been earned after 4 years? »</div></div>
-      <div class="soft"><span class="lbl teal">Tables · 50</span><div class="small" style="margin-top:6px">Statistiques, filtres, classements de groupes, jointures, colonnes dérivées</div><div class="m" style="font-size:11.5px;color:var(--ink);margin-top:8px;line-height:1.4">« Compute the mean amount borrowed for each branch. What is the smallest of these values? » (CSV séparé par « ; », virgule décimale)</div></div>
-      <div class="soft"><span class="lbl amber">Fits · 25</span><div class="small" style="margin-top:6px">Régression linéaire ou logistique sur <code>train.csv</code></div><div class="m" style="font-size:11.5px;color:var(--ink);margin-top:8px;line-height:1.4">« Fit an OLS regression of the monthly rent on the living area, rooms, floor… What is the intercept? »</div></div>
-    </div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>02 / 15</span></div>
-</section>
 
 <!-- HISTORIQUE -->
-<section class="slide">
-  <div class="head"><div><div class="tag">[ SYS.02 // HISTORIQUE DU PROJET ]</div><h1>10 jalons d'amélioration, en 3 phases</h1></div><span class="chip">SCORE PRIVÉ (%) DE CHAQUE JALON</span></div>
-  <div style="margin-top:18px"><svg width="1152" height="236" viewBox="0 0 1152 236" style="display:block"><rect x="0.0" y="0" width="91.6" height="208" rx="6" fill="#fef2f2"/><text x="10.0" y="18" font-family="DejaVu Sans Mono" font-size="11" font-weight="700" fill="#b91c1c">PHASE 1</text><rect x="97.6" y="0" width="430.8" height="208" rx="6" fill="#f0fdfa"/><text x="107.6" y="18" font-family="DejaVu Sans Mono" font-size="11" font-weight="700" fill="#0f766e">PHASE 2</text><rect x="534.4" y="0" width="649.2" height="208" rx="6" fill="#eff6ff"/><text x="544.4" y="18" font-family="DejaVu Sans Mono" font-size="11" font-weight="700" fill="#1d4ed8">PHASE 3 · 5–6 NOVEMBRE 2026</text><line x1="34" x2="1132" y1="188.4" y2="188.4" stroke="#cbd5e1" stroke-dasharray="3 4"/><text x="30" y="192.4" text-anchor="end" font-family="DejaVu Sans Mono" font-size="10" fill="#94a3b8">50</text><line x1="34" x2="1132" y1="120.2" y2="120.2" stroke="#cbd5e1" stroke-dasharray="3 4"/><text x="30" y="124.2" text-anchor="end" font-family="DejaVu Sans Mono" font-size="10" fill="#94a3b8">75</text><line x1="34" x2="1132" y1="52.0" y2="52.0" stroke="#cbd5e1" stroke-dasharray="3 4"/><text x="30" y="56.0" text-anchor="end" font-family="DejaVu Sans Mono" font-size="10" fill="#94a3b8">100</text><polyline fill="none" stroke="#0f172a" stroke-width="2.5" points="40.0,183.7 149.2,122.4 258.4,81.5 367.6,77.1 476.8,72.5 695.2,70.3 804.4,67.8 913.6,67.8 1022.8,63.5 1132.0,58.8"/><circle cx="40.0" cy="183.7" r="5" fill="#0f172a"/><text x="40.0" y="171.7" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0f172a">51.7</text><text x="40.0" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v1</text><circle cx="149.2" cy="122.4" r="5" fill="#0f172a"/><text x="149.2" y="110.4" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0f172a">74.2</text><text x="149.2" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v2</text><circle cx="258.4" cy="81.5" r="5" fill="#0f172a"/><text x="258.4" y="69.5" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0f172a">89.2</text><text x="258.4" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v3</text><circle cx="367.6" cy="77.1" r="5" fill="#0f172a"/><text x="367.6" y="65.1" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0f172a">90.8</text><text x="367.6" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v4</text><circle cx="476.8" cy="72.5" r="5" fill="#0f172a"/><text x="476.8" y="60.5" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0f172a">92.5</text><text x="476.8" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v5</text><circle cx="586.0" cy="72.5" r="5.5" fill="#fff" stroke="#94a3b8" stroke-width="2"/><text x="586.0" y="94.5" text-anchor="middle" font-family="Inter" font-size="11" fill="#94a3b8">non retenue</text><text x="586.0" y="60.5" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#94a3b8">92.5</text><text x="586.0" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v5b</text><circle cx="695.2" cy="70.3" r="5" fill="#0f172a"/><text x="695.2" y="58.3" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0f172a">93.3</text><text x="695.2" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v6</text><circle cx="804.4" cy="67.8" r="5" fill="#0f172a"/><text x="804.4" y="55.8" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0f172a">94.2</text><text x="804.4" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v7</text><circle cx="913.6" cy="67.8" r="5" fill="#0f172a"/><text x="913.6" y="55.8" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0f172a">94.2</text><text x="913.6" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v8</text><circle cx="1022.8" cy="63.5" r="5" fill="#0f172a"/><text x="1022.8" y="51.5" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0f172a">95.8</text><text x="1022.8" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#334155">v9</text><circle cx="1132.0" cy="58.8" r="7" fill="#2563eb"/><text x="1132.0" y="46.8" text-anchor="middle" font-family="Inter" font-size="15" font-weight="700" fill="#2563eb">97.5</text><text x="1132.0" y="224" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="12.5" font-weight="700" fill="#2563eb">v10</text></svg></div>
-  <div style="display:grid;grid-template-columns:0.95fr 1.35fr 1.75fr;gap:14px;margin-top:14px">
-    <div class="soft" style="border-top:3px solid #b91c1c;padding:12px 14px"><div class="lbl" style="color:#b91c1c">Phase 1 · le LLM fait tout</div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v1</span><span class="m">51.7</span><span>Le LLM écrit et exécute le code Python de chaque tâche.</span></div></div>
-    <div class="soft" style="border-top:3px solid #0f766e;padding:12px 14px"><div class="lbl" style="color:#0f766e">Phase 2 · règles d'abord, LLM en repli</div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v2</span><span class="m">74.2</span><span>Règles de fit, correctifs d'exécution du code généré</span></div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v3</span><span class="m">89.2</span><span>Premières règles sans fichier et tables</span></div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v4</span><span class="m">90.8</span><span>Règles sans fichier étendues (+2 tâches)</span></div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v5</span><span class="m">92.5</span><span>Règles de tables affinées (+2) : <code>stage3.py</code></span></div></div>
-    <div class="soft" style="border-top:3px solid #1d4ed8;padding:12px 14px"><div class="lbl" style="color:#1d4ed8">Phase 3 · élargir et contrôler les règles</div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:#94a3b8"><span class="m" style="font-weight:700;">v5b</span><span class="m">92.5</span><span>Réécriture indépendante de toutes les règles ; tables 84 %, non retenue</span></div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v6</span><span class="m">93.3</span><span>Tables de v5, sans fichier et fits de v5b</span></div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v7</span><span class="m">94.2</span><span>+ 21 types de tables absents du dev, veto</span></div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v8</span><span class="m">94.2</span><span>+ gabarits sans fichier, milliers, contrôles de forme</span></div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v9</span><span class="m">95.8</span><span>+ indices du parseur dans le prompt, 8 échantillons</span></div>
-      <div style="display:grid;grid-template-columns:44px 40px 1fr;gap:6px;font-size:12.5px;line-height:1.35;margin:4px 0;color:var(--ink2)"><span class="m" style="font-weight:700;color:var(--ink)">v10</span><span class="m">97.5</span><span>+ croisement des deux jeux de règles de tables</span></div></div>
-  </div>
-  <div class="small" style="margin-top:10px">Chaque jalon est la meilleure variante d'une étape : bien d'autres variantes ont été testées, en local et au leaderboard (exemples slide 13). Les jalons sont numérotés dans l'ordre des étapes de conception, qui n'est pas toujours l'ordre d'apparition des scores sur ML-Arena.</div>
-  <div class="small" style="margin-top:4px"><b>Vocabulaire des slides suivantes :</b> « règles historiques » = règles écrites de v2 à v5 (<code>stage3.py</code>) ; « règles réécrites » = jeu indépendant écrit en v5b, corrigé de v7 à v10.</div>
-  <div class="foot"><span>DS-HARNESS</span><span>03 / 15</span></div>
-</section>
 
 <!-- 3. RULE-FIRST -->
-<section class="slide">
-  <div class="tag">[ SYS.03 // RATIONALE DE DESIGN ]</div><h1>Pourquoi la Stratégie Rule-First ?</h1>
-  <div class="body">
-    <div style="display:grid;grid-template-columns:1fr 70px 1fr;align-items:center">
-      <div class="box-red"><div><span class="badge" style="background:var(--red)">LIMITES</span> <b style="font-size:19px;margin-left:6px;color:#b91c1c">Problèmes du pur-LLM 1.5B</b></div>
-        <ul class="b" style="margin-top:12px"><li>Hallucinations fréquentes sur les calculs exacts</li><li>Erreurs de syntaxe Python sous pression</li><li>Latence élevée sur CPU, budget de 5 s par tâche</li><li>Notre v1 (LLM seul) : 51.7 % au privé ; référence du challenge : 53.3 % sur le dev</li></ul></div>
-      <div style="text-align:center"><div class="lbl" style="color:var(--mute);font-size:10px">VERSUS</div><div style="font-size:26px;font-weight:700">→</div></div>
-      <div class="box-green"><div><span class="badge" style="background:var(--green)">AVANTAGES</span> <b style="font-size:19px;margin-left:6px;color:#15803d">Atouts de DS-Harness</b></div>
-        <ul class="b" style="margin-top:12px"><li>Réponse exacte dès qu'un gabarit est reconnu</li><li>Exécution en quelques millisecondes</li><li>Budget temps préservé pour les cas ouverts</li><li><b>Objectif : une règle s'abstient en cas de doute</b> (limite mesurée : slide 14)</li></ul></div>
-    </div>
-    <div class="box-blue" style="margin-top:28px;text-align:center;font-size:16px"><b>Leçon de la phase 3 :</b> une règle fausse est pire qu'une abstention. Le LLM rattrape une abstention, jamais une règle qui se trompe.</div>
-    <div style="margin-top:26px"><div class="lbl" style="color:var(--mute)">Démarche suivie à chaque jalon</div>
-      <div class="pipe" style="margin-top:10px">
-        <div class="step" style="min-height:70px"><div class="lbl blue">1 · Diagnostiquer</div><div class="s">Familles et formulations qui échouent</div></div><span class="arrow">›</span>
-        <div class="step" style="min-height:70px"><div class="lbl teal">2 · Une hypothèse</div><div class="s">Un changement principal à la fois</div></div><span class="arrow">›</span>
-        <div class="step" style="min-height:70px"><div class="lbl amber">3 · Vérifier hors ligne</div><div class="s">Dev, tâches générées, non-régression</div></div><span class="arrow">›</span>
-        <div class="step" style="min-height:70px"><div class="lbl red">4 · Le privé tranche</div><div class="s">La meilleure variante devient le jalon</div></div>
-      </div></div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>04 / 15</span></div>
-</section>
 
 <!-- 4. ARCHITECTURE -->
-<section class="slide">
-  <div class="tag">[ SYS.04 // FLUX DE TRAITEMENT ]</div><h1>Architecture globale du pipeline</h1>
-  <div class="body">
-    <div class="pipe">
-      <div class="step"><div class="lbl blue">01. Router</div><div class="n">Acheminement</div><div class="s">No-file, Fit, Table</div></div><span class="arrow">›</span>
-      <div class="step"><div class="lbl teal">02. Cleaning</div><div class="n">Nettoyage</div><div class="s">Séparateurs, milliers, sentinelles, unités</div></div><span class="arrow">›</span>
-      <div class="step hl"><div class="lbl blue">03. Rules first</div><div class="n blue">Moteur métier</div><div class="s" style="color:var(--blue)">Gabarits, veto, croisement</div></div><span class="arrow">›</span>
-      <div class="step"><div class="lbl violet">04. LLM fallback</div><div class="n">Génération</div><div class="s">Qwen2.5-Coder + indices</div></div><span class="arrow">›</span>
-      <div class="step"><div class="lbl red">05. Checks</div><div class="n">Contrôle de forme</div><div class="s">Candidats LLM seulement</div></div><span class="arrow">›</span>
-      <div class="step"><div class="lbl amber">06. Repair &amp; vote</div><div class="n">Validation</div><div class="s">Réparation, vote pondéré</div></div>
-    </div>
-    <div style="margin-top:34px" class="lbl" >Chemin des tables dans la version finale (v10)</div>
-    <div class="grid4" style="grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px">
-      <div class="soft"><div class="lbl teal">1 · Gabarits étroits</div><div class="small" style="margin-top:6px">21 types absents du dev : IQR, top-k, mode, négations, A ou B…</div></div>
-      <div class="soft"><div class="lbl red">2 · Veto</div><div class="small" style="margin-top:6px">Constructions mal lues par les règles historiques → directement au LLM</div></div>
-      <div class="soft"><div class="lbl blue">3 · Règles historiques</div><div class="small" style="margin-top:6px">Code de v2–v5 (<code>stage3.py</code>) conservé à l'identique</div></div>
-      <div class="soft" style="border-color:#93c5fd;background:#eff6ff"><div class="lbl blue">4 · Croisement</div><div class="small" style="margin-top:6px">Désaccord avec les règles réécrites → la réponse réécrite gagne</div></div>
-      <div class="soft"><div class="lbl violet">5 · LLM</div><div class="small" style="margin-top:6px">Prompts de la phase 2 + indices du parseur, 8 échantillons si ≤ 4 tâches</div></div>
-    </div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>05 / 15</span></div>
-</section>
 
 <!-- 5. PÉRIMÈTRE -->
-<section class="slide">
-  <div class="tag">[ SYS.05 // MOTEUR DÉTERMINISTE ]</div><h1>Périmètre d'Action des Règles</h1>
-  <div class="body">
-    <div class="grid3">
-      <div class="card" style="border-top:5px solid var(--blue)"><div class="lbl blue">Famille 01 · 25/25 privé (v10)</div><div class="ttl">Fits (20.8 %)</div>
-        <div class="txt">Cible = colonne de <code>train.csv</code> absente de <code>test.csv</code>. Régression linéaire ou logistique sans régularisation, tolérante aux NaN. Prédiction, R², coefficient, odds ratio, moyenne prédite, comptages.</div></div>
-      <div class="card" style="border-top:5px solid var(--teal)"><div class="lbl teal">Famille 02 · 48/50 privé (v10)</div><div class="ttl">Tables (41.7 %)</div>
-        <div class="txt">Jointures avec clés normalisées, filtres de dates et d'opérateurs, agrégats par groupe. 21 gabarits étroits ajoutés en v7, deux jeux de règles indépendants croisés en v10.</div></div>
-      <div class="card" style="border-top:5px solid var(--amber)"><div class="lbl amber">Famille 03 · 44/45 privé (v10)</div><div class="ttl">No-files (37.5 %)</div>
-        <div class="txt">PPCM, logarithmes, systèmes linéaires, probabilités, intérêts composés, dates. Environ 130 gabarits ajoutés en phase 3, en trois vagues. Un modificateur inédit dans la question peut encore être ignoré (slide 14).</div></div>
-    </div>
-    <div class="box-blue" style="margin-top:26px;font-size:15px">Les règles répondent seules aux 180 tâches du dev public, sans appel au LLM. Ce score est attendu par construction : le privé reste la seule mesure.</div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>06 / 15</span></div>
-</section>
 
 <!-- 6. RÈGLES CROISÉES -->
-<section class="slide">
-  <div class="tag">[ SYS.06 // RÈGLES CROISÉES — AJOUTÉ EN v10 ]</div><h1>Deux jeux de règles, une réponse</h1>
-  <div class="body">
-    <div class="grid2" style="grid-template-columns:1.05fr 1fr;gap:26px">
-      <div>
-        <div class="card"><div class="lbl red">Diagnostic</div><div class="ttl">Les règles historiques se trompent parfois sans le savoir</div>
-          <table class="t" style="margin-top:6px">
-            <tr><td>Variantes proches du dev</td><td class="r" style="color:var(--red)">11 / 500 faux</td></tr>
-            <tr><td>Types absents du dev</td><td class="r" style="color:var(--red)">50 / 420 faux</td></tr>
-          </table>
-          <ul class="b small" style="margin-top:10px"><li>Mesuré sur des tâches générées, avec vérité connue</li><li>Écart interquartile calculé comme une étendue</li><li>« distinct carriers per depot » compté en lignes</li><li>« not of the Lyon store » lu « of the Lyon store »</li></ul>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <div class="soft" style="border-left:4px solid var(--blue)"><div class="lbl blue">Règle de décision</div><div class="txt" style="margin-top:6px">Les règles historiques et les règles réécrites répondent et divergent → <b>la réponse réécrite l'emporte</b>. Sinon la réponse historique est conservée.</div></div>
-        <div class="soft" style="border-left:4px solid var(--violet)"><div class="lbl violet">Limite volontaire</div><div class="txt" style="margin-top:6px">Quand les règles historiques s'abstiennent, la tâche va au LLM avec indices : y appliquer les règles réécrites a coûté 5 tables au privé (86 %).</div></div>
-        <div class="soft" style="border-left:4px solid var(--green);background:#f0fdf4"><div class="lbl green">Résultat privé, v9 → v10</div><div style="font-size:30px;font-weight:700;margin-top:4px">Tables 92 % → 96 %</div><div class="small">+2 tâches, score global 95.8 % → 97.5 %</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>07 / 15</span></div>
-</section>
 
 <!-- 7. SUPERVISION LLM -->
-<section class="slide">
-  <div class="tag">[ SYS.07 // FALLBACK &amp; AUTOCORRECTION ]</div><h1>Supervision du LLM Qwen2.5-Coder</h1>
-  <div class="body">
-    <div class="grid3">
-      <div class="card"><div><span class="badge" style="background:var(--blue)">PROMPTING</span></div><div class="ttl">Contexte réduit + indices</div>
-        <ul class="b small"><li>Modèle <code>Qwen2.5-Coder-1.5B</code></li><li>Schéma exact, dictionnaire, un exemple guidé</li><li><b>Indices du parseur</b> : colonnes résolues, population et lignes comptées d'une proportion, filtres</li></ul></div>
-      <div class="card"><div><span class="badge" style="background:var(--amber)">EXÉCUTION</span></div><div class="ttl">Boucle auto-correctrice</div>
-        <ul class="b small"><li>Thread surveillé, <code>max_time</code> sur chaque génération</li><li>Réparation à partir du traceback</li><li>Vote pondéré : glouton 1.5, échantillon 1.0</li><li><b>8 échantillons</b> quand ≤ 4 tâches du lot restent ouvertes</li></ul></div>
-      <div class="card"><div><span class="badge" style="background:var(--red)">CONTRÔLES</span></div><div class="ttl">Forme de la réponse</div>
-        <ul class="b small"><li>Fraction, probabilité dans [0, 1]</li><li>Comptage entier, rang ≥ 1, jour 1–7</li><li>Date YYYYMMDD valide, dispersion ≥ 0</li><li>Jamais appliqué aux réponses des règles</li></ul></div>
-    </div>
-    <div class="grid2" style="margin-top:24px">
-      <div class="soft"><span class="lbl">Effet mesuré au privé</span><div class="txt" style="margin-top:4px">Indices + 8 échantillons, v8 → v9 : tables 88 % → 92 % (94.2 → 95.8 %)</div></div>
-      <div class="soft"><span class="lbl">Sécurité des contrôles</span><div class="txt" style="margin-top:4px">0 vraie réponse rejetée sur 9 811 tâches générées</div></div>
-    </div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>08 / 15</span></div>
-</section>
 
 <!-- 8. ROBUSTESSE -->
-<section class="slide">
-  <div class="tag">[ SYS.08 // CORRECTIFS INGÉNIERIE ]</div><h1>Robustesse de l'Environnement</h1>
-  <div class="body">
-    <div class="grid4" style="grid-template-columns:1fr 1fr;gap:14px">
-      <div class="soft"><div class="lbl blue">Patch 01 · phase 2</div><div class="ttl" style="font-size:16px;margin:4px 0">Survie de read_csv</div><div class="small">Le <code>read_csv</code> nettoyé survit à la réimportation de pandas par le code généré.</div></div>
-      <div class="soft"><div class="lbl teal">Patch 02 · phase 2</div><div class="ttl" style="font-size:16px;margin:4px 0">SmartFrame</div><div class="small">Résolution des fautes de frappe et des variations de noms de colonnes.</div></div>
-      <div class="soft"><div class="lbl amber">Patch 03 · phase 2</div><div class="ttl" style="font-size:16px;margin:4px 0">Budget temps interne</div><div class="small">Génération bornée à 29 s sur 40 s pour éviter l'échec global du lot.</div></div>
-      <div class="soft"><div class="lbl violet">Patch 04 · phase 2</div><div class="ttl" style="font-size:16px;margin:4px 0">Harmonisation des clés</div><div class="small">Normalisation des préfixes et zéros initiaux avant les jointures.</div></div>
-      <div class="soft" style="border-color:#93c5fd"><div class="lbl blue">Patch 05 · phase 3</div><div class="ttl" style="font-size:16px;margin:4px 0">Champs contenant « of » et apostrophes</div><div class="small"><code>length of stay</code> n'est plus coupé en « stay » ; <code>company's sites</code> n'ouvre plus de citation.</div></div>
-      <div class="soft" style="border-color:#93c5fd"><div class="lbl teal">Patch 06 · phase 3</div><div class="ttl" style="font-size:16px;margin:4px 0">Opérateurs</div><div class="small"><code>no less than 5</code> → ≥ 5 ; <code>(between 0 and 1)</code> après « fraction » n'est plus un filtre.</div></div>
-      <div class="soft" style="border-color:#93c5fd"><div class="lbl amber">Patch 07 · phase 3</div><div class="ttl" style="font-size:16px;margin:4px 0">Séparateurs de milliers</div><div class="small"><code>24,000</code> et <code>1 tonne = 1,000 kg</code> ne sont plus tronqués à la virgule.</div></div>
-      <div class="soft" style="border-color:#93c5fd"><div class="lbl red">Patch 08 · phase 3</div><div class="ttl" style="font-size:16px;margin:4px 0">Intérêts seuls</div><div class="small">« How much interest has been earned » ne renvoie plus le solde final.</div></div>
-    </div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>09 / 15</span></div>
-</section>
 
 <!-- 9. DEV VS PRIVÉ -->
-<section class="slide">
-  <div class="tag">[ EVAL.01 // PROTOCOLE &amp; CONTRÔLES HORS LIGNE ]</div><h1>Trois niveaux de mesure, testés sans le modèle</h1>
-  <div class="body">
-    <div class="grid3" style="gap:14px;margin-bottom:16px">
-      <div class="soft" style="padding:11px 14px"><div class="lbl" style="color:var(--mute)">Diagnostic seulement</div><div class="small" style="margin-top:3px"><b>Dev public, 180 tâches.</b> Sert à concevoir les règles : <span class="red" style="font-weight:600">100 % attendu par construction.</span></div></div>
-      <div class="soft" style="padding:11px 14px"><div class="lbl teal">Filet de non-régression</div><div class="small" style="margin-top:3px"><b>Tâches générées.</b> 7 domaines de tables, 5 de fits, 9 catégories no-file, <span class="teal" style="font-weight:600">vérité calculée à part.</span></div></div>
-      <div class="soft" style="padding:11px 14px;border-color:var(--blue);background:#eff6ff"><div class="lbl blue">Mesure officielle</div><div class="small" style="margin-top:3px"><b>Privé masqué, 120 tâches.</b> <span class="blue" style="font-weight:600">Seule mesure du classement et du chemin LLM (pas de GPU).</span></div></div>
-    </div>
-    <div class="grid2" style="grid-template-columns:1.45fr 1fr;gap:26px;align-items:start">
-      <table class="t tight">
-        <tr><th>Contrôle hors ligne</th><th class="r">Résultat</th></tr>
-        <tr><td>Dev, règles seules</td><td class="r">180/180</td></tr>
-        <tr><td>Dev, <code>solve()</code> complet avec LLM factice</td><td class="r">180/180 · ≤ 1.5 s/lot</td></tr>
-        <tr><td>Tables générées (types dev et nouveaux)</td><td class="r">1 548/1 550 · 0 faux</td></tr>
-        <tr><td>21 nouveaux types de tables, deux tirages</td><td class="r">420/420 ×2</td></tr>
-        <tr><td>No-files générés, trois vagues</td><td class="r">100 % · 0 faux</td></tr>
-        <tr><td>Paraphrases du dev : tables / no-files / fits</td><td class="r">765/775 · 542 · 244</td></tr>
-        <tr><td>Non-régression des no-files, v8 contre v7 (6 505 tâches)</td><td class="r">0 régression</td></tr>
-        <tr><td>Contrôles de forme sur vraies réponses</td><td class="r">0 rejet / 9 811</td></tr>
-        <tr><td>Audit à l'aveugle après v10 : 232 variantes sans fichier</td><td class="r red">27 faux / 112 réponses</td></tr>
-      </table>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="card"><div class="lbl violet">Estimation Good-Turing</div><div style="font-size:32px;font-weight:700;margin:4px 0">≈ 1/3</div><div class="small">des no-files privées viendraient de sous-gabarits absents du dev. D'où des vagues de gabarits larges plutôt que la chasse à une seule tâche.</div></div>
-        <div class="soft"><div class="lbl">Principe</div><div class="small" style="margin-top:4px">Vérité calculée indépendamment de l'agent ; comparaison stricte des réponses et des prompts entre versions. Les générateurs ne couvrent pas toutes les formulations privées.</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>10 / 15</span></div>
-</section>
 
 <!-- 11. PROGRESSION -->
-<section class="slide">
-  <div class="tag">[ EVAL.02 // TRAJECTOIRE ]</div><h1>Score privé de chaque jalon</h1>
-  <div style="margin-top:16px">
-    <table class="t tight">
-      <tr><th>Jalon</th><th>Ce qui change</th><th class="r">Sans fichier</th><th class="r">Tables</th><th class="r">Fits</th><th class="r">Tâches</th><th class="r">Score</th></tr>
-      <tr class="sep"><td colspan="7">PHASE 1 · LE LLM FAIT TOUT</td></tr>
-      <tr><td class="v">v1</td><td>Agent LLM de base</td><td class="r">75.6</td><td class="r">40.0</td><td class="r">32.0</td><td class="r">62/120</td><td class="r"><b>51.7</b></td></tr><tr class="sep"><td colspan="7">PHASE 2 · RÈGLES D'ABORD, LLM EN REPLI</td></tr><tr><td class="v">v2</td><td>Règles de fit, correctifs d'exécution</td><td class="r">77.8</td><td class="r">60.0</td><td class="r">96.0</td><td class="r">89/120</td><td class="r"><b>74.2</b></td></tr><tr><td class="v">v3</td><td>Règles sans fichier et tables</td><td class="r">91.1</td><td class="r">84.0</td><td class="r">96.0</td><td class="r">107/120</td><td class="r"><b>89.2</b></td></tr><tr><td class="v">v4</td><td>Règles sans fichier étendues</td><td class="r">95.6</td><td class="r">84.0</td><td class="r">96.0</td><td class="r">109/120</td><td class="r"><b>90.8</b></td></tr><tr><td class="v">v5</td><td>Règles de tables affinées (stage3.py)</td><td class="r">95.6</td><td class="r">88.0</td><td class="r">96.0</td><td class="r">111/120</td><td class="r"><b>92.5</b></td></tr><tr class="sep"><td colspan="7">PHASE 3 · ÉLARGIR ET CONTRÔLER LES RÈGLES (5–6 NOVEMBRE 2026)</td></tr><tr style="color:#94a3b8"><td class="v" style="color:#94a3b8">v5b</td><td style="color:#94a3b8">Réécriture de toutes les règles (non retenue)</td><td class="r" style="color:#94a3b8">97.8</td><td class="r" style="color:#94a3b8">84.0</td><td class="r" style="color:#94a3b8">100</td><td class="r" style="color:#94a3b8">111/120</td><td class="r" style="color:#94a3b8"><b>92.5</b></td></tr><tr><td class="v">v6</td><td>Tables de v5, autres familles de v5b</td><td class="r">97.8</td><td class="r">86.0</td><td class="r">100</td><td class="r">112/120</td><td class="r"><b>93.3</b></td></tr><tr><td class="v">v7</td><td>+ 21 types de tables, veto</td><td class="r">97.8</td><td class="r">88.0</td><td class="r">100</td><td class="r">113/120</td><td class="r"><b>94.2</b></td></tr><tr><td class="v">v8</td><td>+ gabarits sans fichier, milliers, contrôles</td><td class="r">97.8</td><td class="r">88.0</td><td class="r">100</td><td class="r">113/120</td><td class="r"><b>94.2</b></td></tr><tr><td class="v">v9</td><td>+ indices du parseur, 8 échantillons</td><td class="r">97.8</td><td class="r">92.0</td><td class="r">100</td><td class="r">115/120</td><td class="r"><b>95.8</b></td></tr><tr class="hl"><td class="v">v10</td><td>+ croisement des règles de tables</td><td class="r">97.8</td><td class="r">96.0</td><td class="r">100</td><td class="r">117/120</td><td class="r"><b>97.5</b></td></tr>
-    </table>
-    <div class="small" style="margin-top:10px">Jalons dans l'ordre des étapes de conception ; chacun retient la meilleure de plusieurs variantes testées.<br>Scores en % sur les 120 tâches privées (45 sans fichier, 50 tables, 25 fits). Une tâche vaut 0.83 point. Référence du challenge : 53.3 % sur le dev (Qwen2.5-Coder seul).</div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>11 / 15</span></div>
-</section>
 
 <!-- 12. SCORES PAR FAMILLE -->
-<section class="slide">
-  <div class="tag">[ EVAL.03 // DÉTAIL PAR FAMILLE ]</div><h1>Scores v10 sur le Private Set</h1>
-  <div class="body">
-    <div class="grid3 fam" style="gap:24px">
-      <div class="card" style="text-align:center;padding:32px 20px"><div class="lbl teal">Fits (25 tasks)</div><div class="pct" style="margin:14px 0 6px">100%</div><div class="m" style="color:var(--mute)">25 / 25 RÉUSSIES</div><div class="delta">v1 32.0 % → v5 96.0 % → <b class="green">v10 100 %</b></div></div>
-      <div class="card" style="text-align:center;padding:32px 20px"><div class="lbl blue">No-files (45 tasks)</div><div class="pct" style="margin:14px 0 6px">97.8%</div><div class="m" style="color:var(--mute)">44 / 45 RÉUSSIES</div><div class="delta">v1 75.6 % → v5 95.6 % → <b class="green">v10 97.8 %</b></div></div>
-      <div class="card" style="text-align:center;padding:32px 20px"><div class="lbl amber">Tables (50 tasks)</div><div class="pct" style="margin:14px 0 6px">96.0%</div><div class="m" style="color:var(--mute)">48 / 50 RÉUSSIES</div><div class="delta">v1 40.0 % → v5 88.0 % → <b class="green">v10 96.0 %</b></div></div>
-    </div>
-    <div class="card" style="margin-top:28px;border-color:var(--blue);box-shadow:4px 4px 0 var(--blue);background:#eff6ff;padding:16px 22px">
-      <div class="lbl blue">Solution retenue · <code>agent/agent_v10.py</code></div>
-      <div class="txt" style="margin-top:6px;color:#1e3a8a">Règles historiques (v2–v5) + 21 gabarits de tables + veto + croisement avec les règles réécrites ; LLM Qwen2.5-Coder avec indices du parseur, 8 échantillons et contrôles de forme. <b>97.5 % (117/120).</b></div>
-      <div class="small" style="margin-top:6px">Depuis v1 : +55 tâches. Sur la phase 3 (v5 → v10) : +1 fit, +1 sans fichier, +4 tables (indices et 8 échantillons +2, croisement +2).</div></div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>12 / 15</span></div>
-</section>
 
 <!-- 13. CE QUI N'A PAS MARCHÉ -->
-<section class="slide">
-  <div class="tag">[ EVAL.04 // RÉSULTATS NÉGATIFS ]</div><h1>Ce qui n'a pas marché, et ce qu'on en tire</h1>
-  <div class="body">
-    <div class="grid2" style="grid-template-columns:1.3fr 1fr;gap:28px;align-items:start">
-      <table class="t">
-        <tr><th>Variantes testées sur v9 ou v10, non retenues</th><th class="r">Score</th></tr>
-        <tr><td>Vote pondéré par l'usage des colonnes du parseur</td><td class="r">95.8</td></tr>
-        <tr><td>12 échantillons, ≤ 6 tâches, second tour</td><td class="r">95.8</td></tr>
-        <tr><td>Indices pour les no-files</td><td class="r">95.8</td></tr>
-        <tr><td>Le LLM arbitre entre les deux jeux de règles</td><td class="r">96.7</td></tr>
-        <tr><td>Règles réécrites aussi là où les règles historiques s'abstiennent</td><td class="r red">93.3</td></tr>
-        <tr><td>Règles réécrites partout, avant correction (v5b)</td><td class="r red">tables 84</td></tr>
-        <tr><td>Garde après v10 : règle suspecte réduite à un vote, LLM consulté</td><td class="r">97.5</td></tr>
-      </table>
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div class="soft" style="border-left:4px solid var(--blue)"><div class="lbl blue">Leçon 1</div><div class="small" style="margin-top:4px">Même score sur cinq variantes côté LLM → les erreurs restantes étaient <b>déterministes</b>.</div></div>
-        <div class="soft" style="border-left:4px solid var(--red)"><div class="lbl red">Leçon 2</div><div class="small" style="margin-top:4px">Une règle générique se trompe sur des formulations privées que le générateur ne couvre pas.</div></div>
-        <div class="soft" style="border-left:4px solid var(--violet)"><div class="lbl violet">Leçon 3</div><div class="small" style="margin-top:4px">Le LLM avec indices bat les règles génériques sur les formulations inédites.</div></div>
-        <div class="soft" style="border-left:4px solid var(--amber)"><div class="lbl amber">Leçon 4</div><div class="small" style="margin-top:4px">Bruit de 1 à 2 tâches entre soumissions : seuls v7, v9 et v10 en sortent clairement.</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>13 / 15</span></div>
-</section>
 
 <!-- 14. TÂCHES MANQUÉES -->
-<section class="slide">
-  <div class="tag">[ SYS.09 // POST-MORTEM ]</div><h1>Analyse des 3 Tâches Manquées (v10)</h1>
-  <div class="body">
-    <div class="grid2" style="gap:26px">
-      <div class="box-red"><div class="lbl" style="color:#b91c1c">Répartition des échecs</div><div class="ttl" style="color:#991b1b">Private set loss (3/120)</div>
-        <ul class="b"><li><b>2 tables</b> : inchangées par toutes les variantes côté LLM</li><li><b>1 sans fichier</b> : 44/45 sans changement depuis v5b, malgré trois vagues de gabarits</li><li><b>0 fit</b> : famille complète</li><li>Erreurs par tâche non publiées : non inspectables</li><li>Garde testé après v10 : score et familles inchangés</li></ul></div>
-      <div class="box-yellow"><div class="lbl" style="color:#a16207">Limites identifiées</div><div class="ttl" style="color:#854d0e">Ce qu'il faut dire honnêtement</div>
-        <ul class="b"><li><code>LAST_ERR</code> non réinitialisé entre candidats LLM (code de la phase 2, conservé)</li><li><b>Règles pas assez strictes :</b> audit à l'aveugle, 27 réponses fausses sur 112 variantes sans fichier (24 %) ; en tables, un modificateur ajouté à la question est ignoré dans ~78 % des cas</li><li>Jalons retenus parmi de nombreuses variantes testées sur le même privé (biais de sélection)</li><li>Chaque jalon mesuré une seule fois au privé (bruit de 1 à 2 tâches)</li><li>Chemin LLM jamais mesuré hors ligne (pas de GPU)</li></ul></div>
-    </div>
-  </div>
-  <div class="foot"><span>DS-HARNESS</span><span>14 / 15</span></div>
-</section>
 
 <!-- 15. CLÔTURE -->
-<section class="slide dark">
-  <div class="m" style="color:#60a5fa;font-size:12.5px;font-weight:700">// 05_PERSPECTIVES_AND_CLOSE</div>
-  <h1 style="font-size:40px;color:#f8fafc;margin-top:12px">Recommandations &amp; Étape Suivante</h1>
-  <div class="grid3" style="margin-top:34px">
-    <div class="kpi"><div class="lbl" style="color:#60a5fa">01. Mesure LLM hors ligne</div><div style="font-size:16px;color:#cbd5e1;margin-top:10px;line-height:1.45">Notebook GPU avec les règles coupées (<code style="color:#e2e8f0">DSH_RULES_OFF</code>) pour comparer les réglages du LLM.</div></div>
-    <div class="kpi"><div class="lbl" style="color:#2dd4bf">02. Auditer les règles héritées</div><div style="font-size:16px;color:#cbd5e1;margin-top:10px;line-height:1.45">Audits à l'aveugle et croisement de deux implémentations : ils révèlent les erreurs silencieuses.</div></div>
-    <div class="kpi"><div class="lbl" style="color:#fbbf24">03. Le privé reste l'arbitre</div><div style="font-size:16px;color:#cbd5e1;margin-top:10px;line-height:1.45">Générateurs comme filet de non-régression ; une tâche = 0.83 point, ne pas sur-interpréter.</div></div>
-  </div>
-  <div style="flex:1;display:flex;align-items:center">
-    <div class="grid4" style="width:100%">
-      <div style="border-left:3px solid #2563eb;padding-left:16px"><div style="font-size:34px;font-weight:700;color:#f8fafc">97.5 %</div><div class="small" style="color:#94a3b8">au private leaderboard (117/120)</div></div>
-      <div style="border-left:3px solid #0d9488;padding-left:16px"><div style="font-size:34px;font-weight:700;color:#f8fafc">+55</div><div class="small" style="color:#94a3b8">tâches réussies de v1 (62) à v10 (117)</div></div>
-      <div style="border-left:3px solid #d97706;padding-left:16px"><div style="font-size:34px;font-weight:700;color:#f8fafc">0 faux</div><div class="small" style="color:#94a3b8">sur 1 550 tables générées par nos gabarits</div></div>
-      <div style="border-left:3px solid #dc2626;padding-left:16px"><div style="font-size:34px;font-weight:700;color:#f8fafc">3</div><div class="small" style="color:#94a3b8">tâches privées encore manquées</div></div>
-    </div>
-  </div>
-  <div style="border-top:1px solid var(--dline);padding-top:28px;text-align:center;font-size:22px;font-weight:600;color:#f1f5f9">Merci pour votre attention — Place aux questions (10 min)</div>
-  <div class="foot"><span>github.com/Dave78300/ML_project_DS-harness</span><span>15 / 15</span></div>
-</section>
 
-</body>
+<div id="presentationViewport"><div id="presentationStage"><section class="slide dark">
+<div><span class="pill">// ML-ARENA_CHALLENGE_194</span> <span class="m" style="color:#64748b;font-size:12.5px;margin-left:10px">SYS.ORAL_2027-01-05</span> <span class="m" style="color:#e2e8f0;font-size:12.5px;font-weight:700;margin-left:10px">ÉQUIPE : Merge_conflict</span></div>
+<h1 style="font-size:56px;line-height:1.08;margin-top:40px;color:#f8fafc;max-width:1000px">DS-Harness : Agent Rule-First avec Fallback LLM</h1>
+<p style="font-size:21px;color:#94a3b8;margin-top:24px;max-width:860px;line-height:1.45">Résolution déterministe ciblée, règles croisées &amp; génération Python supervisée sur Qwen2.5-Coder-1.5B</p>
+<p style="font-size:15px;color:#cbd5e1;margin-top:12px">David Sahna · Beedi Goua</p>
+<div style="flex:1"></div>
+<div class="grid4" style="border-top:1px solid var(--dline);padding-top:26px">
+<div class="kpi" style="border-color:#1e3a8a;background:#0f1d3a"><div class="lbl" style="color:#60a5fa">Meilleur jalon · v10</div><div class="v" style="color:#fff">97.5 % <small>(117/120)</small></div></div>
+<div class="kpi"><div class="lbl">Premier jalon · v1</div><div class="v">51.7 % <small>(62/120)</small></div></div>
+<div class="kpi"><div class="lbl">Freeze · fin de projet</div><div class="v">2027-01-04</div></div>
+<div class="kpi"><div class="lbl">Évaluation oral</div><div class="v">2027-01-05 <small>9h40–10h00</small></div></div>
+</div>
+<div class="foot"><span>DS-HARNESS // Merge_conflict // agent/agent_v10.py</span><span>01 / 15</span></div>
+</section><section class="slide">
+<div class="head"><div><div class="tag">[ SYS.01 // CADRE &amp; CONTRAINTES ]</div><h1>Exigences du Challenge ML-Arena</h1></div><span class="chip">120 TASKS PRIVATE</span></div>
+<div class="body">
+<div class="grid2" style="gap:22px">
+<div class="card"><div class="lbl blue">OBJ.01</div><div class="ttl">Réponse numérique unique</div><div class="txt">Métrique stricte avec tolérance décimale (1.5 × 10<sup>−n</sup>) pour n décimales demandées.</div></div>
+<div class="card"><div class="lbl teal">OBJ.02</div><div class="ttl">Modèle embarqué local</div><div class="txt">Modèle de ~1.5B paramètres (Qwen2.5-Coder) chargé via <code>dsh.load_llm</code>, zéro réseau.</div></div>
+<div class="card"><div class="lbl amber">OBJ.03</div><div class="ttl">Budget temps strict</div><div class="txt">40 s maximum pour un lot de 8 tâches, 15 appels. Pas de limite individuelle de 5 s par tâche.</div></div>
+<div class="card"><div class="lbl red">OBJ.04</div><div class="ttl">Isolation matérielle</div><div class="txt">RTX 4090, 3 CPU, 3 GiB de RAM hôte ; aucun réseau. Initialisation : 60 s maximum.</div></div>
+</div>
+<div class="grid3" style="margin-top:26px">
+<div class="soft"><span class="lbl blue">No files · 45</span><div class="small" style="margin-top:6px">Arithmétique, pourcentages, croissance, dates, probabilités, problèmes</div><div class="m" style="font-size:11.5px;color:var(--ink);margin-top:8px;line-height:1.4">« A savings account starts at 5000 euros and earns 4% per year… How much interest has been earned after 4 years? »</div></div>
+<div class="soft"><span class="lbl teal">Tables · 50</span><div class="small" style="margin-top:6px">Statistiques, filtres, classements de groupes, jointures, colonnes dérivées</div><div class="m" style="font-size:11.5px;color:var(--ink);margin-top:8px;line-height:1.4">« Compute the mean amount borrowed for each branch. What is the smallest of these values? » (CSV séparé par « ; », virgule décimale)</div></div>
+<div class="soft"><span class="lbl amber">Fits · 25</span><div class="small" style="margin-top:6px">Régression linéaire ou logistique sur <code>train.csv</code></div><div class="m" style="font-size:11.5px;color:var(--ink);margin-top:8px;line-height:1.4">« Fit an OLS regression of the monthly rent on the living area, rooms, floor… What is the intercept? »</div></div>
+</div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>02 / 15</span></div>
+</section><section class="slide v5-history">
+<div class="head"><div><div class="tag">[ SYS.02 // HISTORIQUE DU PROJET ]</div><h1>10 jalons d'amélioration, en 3 phases</h1></div><span class="chip">SCORE PRIVÉ (%) DE CHAQUE JALON</span></div>
+<div class="v5-chart"><svg aria-label="Scores privés successifs de v1 51,7 pour cent à v10 97,5 pour cent, tous les onze jalons et la variante v5b non retenue" height="283" role="img" viewbox="0 0 1152 283" width="1152" xmlns="http://www.w3.org/2000/svg"><rect fill="#fef2f2" height="245" rx="8" width="115" x="0" y="0"></rect><text fill="#b91c1c" font-family="DejaVu Sans Mono" font-size="13" font-weight="700" x="13" y="20">PHASE 1</text><rect fill="#f0fdfa" height="245" rx="8" width="430" x="121" y="0"></rect><text fill="#0f766e" font-family="DejaVu Sans Mono" font-size="13" font-weight="700" x="134" y="20">PHASE 2</text><rect fill="#eff6ff" height="245" rx="8" width="595" x="557" y="0"></rect><text fill="#1d4ed8" font-family="DejaVu Sans Mono" font-size="13" font-weight="700" x="570" y="20">PHASE 3 · 5–6 NOVEMBRE 2026</text><line stroke="#cbd5e1" stroke-dasharray="3 5" x1="46" x2="1140" y1="234.0" y2="234.0"></line><text fill="#64748b" font-size="11.5" text-anchor="end" x="40" y="238.0">50</text><line stroke="#cbd5e1" stroke-dasharray="3 5" x1="46" x2="1140" y1="145.5" y2="145.5"></line><text fill="#64748b" font-size="11.5" text-anchor="end" x="40" y="149.5">75</text><line stroke="#cbd5e1" stroke-dasharray="3 5" x1="46" x2="1140" y1="57.0" y2="57.0"></line><text fill="#64748b" font-size="11.5" text-anchor="end" x="40" y="61.0">100</text><polyline fill="none" points="65,228.0 167,148.3 269,95.2 371,89.6 473,83.6 677,80.7 779,77.5 881,77.5 983,71.9 1085,65.8" stroke="#0f172a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"></polyline><circle cx="65" cy="228.0" fill="#0f172a" r="7"></circle><text fill="#0f172a" font-family="Inter, sans-serif" font-size="19" font-weight="750" text-anchor="middle" x="65" y="212.0">51.7</text><text fill="#0f172a" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="65" y="270">v1</text><circle cx="167" cy="148.3" fill="#0f172a" r="5.2"></circle><text fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="750" text-anchor="middle" x="167" y="132.3">74.2</text><text fill="#0f172a" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="167" y="270">v2</text><circle cx="269" cy="95.2" fill="#0f172a" r="5.2"></circle><text fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="750" text-anchor="middle" x="269" y="79.2">89.2</text><text fill="#0f172a" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="269" y="270">v3</text><circle cx="371" cy="89.6" fill="#0f172a" r="5.2"></circle><text fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="750" text-anchor="middle" x="371" y="73.6">90.8</text><text fill="#0f172a" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="371" y="270">v4</text><circle cx="473" cy="83.6" fill="#0f172a" r="7"></circle><text fill="#0f766e" font-family="Inter, sans-serif" font-size="19" font-weight="750" text-anchor="middle" x="473" y="67.6">92.5</text><text fill="#0f766e" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="473" y="270">v5</text><circle cx="575" cy="83.6" fill="white" r="7" stroke="#64748b" stroke-width="2.5"></circle><text fill="#64748b" font-size="13" text-anchor="middle" x="575" y="112.6">non retenue</text><text fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="750" text-anchor="middle" x="575" y="67.6">92.5</text><text fill="#0f172a" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="575" y="270">v5b</text><circle cx="677" cy="80.7" fill="#0f172a" r="5.2"></circle><text fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="750" text-anchor="middle" x="677" y="64.7">93.3</text><text fill="#0f172a" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="677" y="270">v6</text><circle cx="779" cy="77.5" fill="#0f172a" r="5.2"></circle><text fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="750" text-anchor="middle" x="779" y="61.5">94.2</text><text fill="#0f172a" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="779" y="270">v7</text><circle cx="881" cy="77.5" fill="#0f172a" r="5.2"></circle><text fill="#0f172a" font-family="Inter, sans-serif" font-size="16" font-weight="750" text-anchor="middle" x="881" y="61.5">94.2</text><text fill="#0f172a" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="881" y="270">v8</text><circle cx="983" cy="71.9" fill="#0f172a" r="7"></circle><text fill="#0f172a" font-family="Inter, sans-serif" font-size="19" font-weight="750" text-anchor="middle" x="983" y="55.9">95.8</text><text fill="#0f172a" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="983" y="270">v9</text><circle cx="1085" cy="65.8" fill="#2563eb" r="7"></circle><text fill="#1d4ed8" font-family="Inter, sans-serif" font-size="19" font-weight="750" text-anchor="middle" x="1085" y="49.8">97.5</text><text fill="#1d4ed8" font-family="DejaVu Sans Mono" font-size="15.5" font-weight="700" text-anchor="middle" x="1085" y="270">v10</text></svg></div>
+<div class="v5-phases">
+<div class="v5-phase phase1" data-anim="phase1"><div class="lbl red">Phase 1 · LLM seul</div><div class="v5-value">51,7 % <span>· v1</span></div><p>Le LLM génère puis exécute le Python de chaque tâche.</p></div>
+<div class="v5-phase phase2" data-anim="phase2"><div class="lbl teal">Phase 2 · règles puis LLM</div><div class="v5-value">74,2 → 92,5 % <span>· v2–v5</span></div><p>Règles Fits, puis No-files et Tables. Le LLM intervient en repli.</p></div>
+<div class="v5-phase phase3" data-anim="phase3"><div class="lbl blue">Phase 3 · élargir et contrôler</div><div class="v5-value">92,5 → 97,5 % <span>· v5b–v10</span></div><p>Réécriture v5b non retenue (Tables : 84 %), veto, indices LLM et croisement des règles.</p></div>
+</div>
+<div class="v5-vocabulary"><b>Pour la suite :</b> règles <b>historiques</b> (v2–v5, <code>stage3.py</code>) et règles <b>réécrites</b> (créées en v5b, corrigées ensuite).</div>
+<div class="v5-mini-note">Chaque jalon est la meilleure variante d'une étape ; les étapes de conception ne suivent pas forcément la chronologie des scores publiés.</div>
+<div class="foot"><span>DS-HARNESS</span><span>03 / 15</span></div>
+</section><section class="slide">
+<div class="tag">[ SYS.03 // RATIONALE DE DESIGN ]</div><h1>Pourquoi la Stratégie Rule-First ?</h1>
+<div class="body">
+<div style="display:grid;grid-template-columns:1fr 70px 1fr;align-items:center">
+<div class="box-red" data-anim="llm"><div><span class="badge" style="background:var(--red)">LIMITES</span> <b style="font-size:19px;margin-left:6px;color:#b91c1c">Problèmes du pur-LLM 1.5B</b></div>
+<ul class="b" style="margin-top:12px"><li>Hallucinations fréquentes sur les calculs exacts</li><li>Erreurs de syntaxe Python sous pression</li><li>Génération coûteuse dans un budget de 40 s par lot</li><li>Notre v1 : 51.7 % sur le privé ; baseline : 53.3 % sur le dev (jeux distincts)</li></ul></div>
+<div data-anim="vs" style="text-align:center"><div class="lbl" style="color:var(--mute);font-size:10px">VERSUS</div><div style="font-size:26px;font-weight:700">→</div></div>
+<div class="box-green" data-anim="rules"><div><span class="badge" style="background:var(--green)">AVANTAGES</span> <b style="font-size:19px;margin-left:6px;color:#15803d">Atouts de DS-Harness</b></div>
+<ul class="b" style="margin-top:12px"><li>Calcul exact si toutes les contraintes sont reconnues</li><li>Exécution en quelques millisecondes</li><li>Budget temps préservé pour les cas ouverts</li><li><b>Objectif : une règle s'abstient en cas de doute</b> (limite mesurée : slide 14)</li></ul></div>
+</div>
+<div class="box-blue" style="margin-top:28px;text-align:center;font-size:16px"><b>Leçon de la phase 3 :</b> une règle fausse est pire qu'une abstention. Le LLM rattrape une abstention, jamais une règle qui se trompe.</div>
+<div style="margin-top:26px"><div class="lbl" style="color:var(--mute)">Démarche suivie à chaque jalon</div>
+<div class="pipe" style="margin-top:10px">
+<div class="step" style="min-height:70px"><div class="lbl blue">1 · Diagnostiquer</div><div class="s">Familles et formulations qui échouent</div></div><span class="arrow">›</span>
+<div class="step" style="min-height:70px"><div class="lbl teal">2 · Une hypothèse</div><div class="s">Un changement principal à la fois</div></div><span class="arrow">›</span>
+<div class="step" style="min-height:70px"><div class="lbl amber">3 · Vérifier hors ligne</div><div class="s">Dev, tâches générées, non-régression</div></div><span class="arrow">›</span>
+<div class="step" style="min-height:70px"><div class="lbl red">4 · Le privé tranche</div><div class="s">La meilleure variante devient le jalon</div></div>
+</div></div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>04 / 15</span></div>
+</section><section class="slide">
+<div class="tag">[ SYS.04 // FLUX DE TRAITEMENT ]</div><h1>Architecture globale du pipeline</h1>
+<div class="body">
+<div class="pipe">
+<div class="step"><div class="lbl blue">01. Router</div><div class="n">Acheminement</div><div class="s">No-file, Fit, Table</div></div><span class="arrow">›</span>
+<div class="step"><div class="lbl teal">02. Cleaning</div><div class="n">Nettoyage</div><div class="s">Séparateurs, milliers, sentinelles, unités</div></div><span class="arrow">›</span>
+<div class="step hl"><div class="lbl blue">03. Rules first</div><div class="n blue">Moteur métier</div><div class="s" style="color:var(--blue)">Gabarits, veto, croisement</div></div><span class="arrow">›</span>
+<div class="step"><div class="lbl violet">04. LLM fallback</div><div class="n">Génération</div><div class="s">Qwen2.5-Coder + indices</div></div><span class="arrow">›</span>
+<div class="step"><div class="lbl red">05. Checks</div><div class="n">Contrôle de forme</div><div class="s">Candidats LLM seulement</div></div><span class="arrow">›</span>
+<div class="step"><div class="lbl amber">06. Repair &amp; vote</div><div class="n">Validation</div><div class="s">Réparation, vote pondéré</div></div>
+</div>
+<div class="lbl" data-anim="tables-heading" style="margin-top:34px">Chemin des tables dans la version finale (v10)</div>
+<div class="grid4" data-anim="tables-details" style="grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px">
+<div class="soft"><div class="lbl teal">1 · Gabarits étroits</div><div class="small" style="margin-top:6px">21 types absents du dev : IQR, top-k, mode, négations, A ou B…</div></div>
+<div class="soft"><div class="lbl red">2 · Veto</div><div class="small" style="margin-top:6px">Constructions mal lues par les règles historiques → directement au LLM</div></div>
+<div class="soft"><div class="lbl blue">3 · Règles historiques</div><div class="small" style="margin-top:6px">Code de v2–v5 (<code>stage3.py</code>) conservé à l'identique</div></div>
+<div class="soft" style="border-color:#93c5fd;background:#eff6ff"><div class="lbl blue">4 · Croisement</div><div class="small" style="margin-top:6px">Désaccord avec les règles réécrites → la réponse réécrite gagne</div></div>
+<div class="soft"><div class="lbl violet">5 · LLM</div><div class="small" style="margin-top:6px">Prompts de la phase 2 + indices du parseur, 8 échantillons si ≤ 4 tâches</div></div>
+</div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>05 / 15</span></div>
+</section><section class="slide">
+<div class="tag">[ SYS.05 // MOTEUR DÉTERMINISTE ]</div><h1>Périmètre d'Action des Règles</h1>
+<div class="body">
+<div class="grid3">
+<div class="card" style="border-top:5px solid var(--blue)"><div class="lbl blue">Famille 01 · 25/25 privé (v10)</div><div class="ttl">Fits (20.8 %)</div>
+<div class="txt">Cible = colonne de <code>train.csv</code> absente de <code>test.csv</code>. Régression linéaire ou logistique sans régularisation, tolérante aux NaN. Prédiction, R², coefficient, odds ratio, moyenne prédite, comptages.</div></div>
+<div class="card" style="border-top:5px solid var(--teal)"><div class="lbl teal">Famille 02 · 48/50 privé (v10)</div><div class="ttl">Tables (41.7 %)</div>
+<div class="txt">Jointures avec clés normalisées, filtres de dates et d'opérateurs, agrégats par groupe. 21 gabarits étroits ajoutés en v7, deux jeux de règles indépendants croisés en v10.</div></div>
+<div class="card" style="border-top:5px solid var(--amber)"><div class="lbl amber">Famille 03 · 44/45 privé (v10)</div><div class="ttl">No-files (37.5 %)</div>
+<div class="txt">PPCM, logarithmes, systèmes linéaires, probabilités, intérêts composés, dates. Environ 130 gabarits ajoutés en phase 3, en trois vagues. Un modificateur inédit dans la question peut encore être ignoré (slide 14).</div></div>
+</div>
+<div class="box-blue" style="margin-top:26px;font-size:15px">Les règles répondent seules aux 180 tâches du dev public, sans appel au LLM. Ce score est attendu par construction : le privé reste la mesure officielle du classement.</div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>06 / 15</span></div>
+</section><section class="slide">
+<div class="tag">[ SYS.06 // RÈGLES CROISÉES — AJOUTÉ EN v10 ]</div><h1>Deux jeux de règles, une réponse</h1>
+<div class="body">
+<div class="grid2" style="grid-template-columns:1.05fr 1fr;gap:26px">
+<div data-anim="diagnostic">
+<div class="card"><div class="lbl red">Diagnostic</div><div class="ttl">Les règles historiques se trompent parfois sans le savoir</div>
+<table class="t" style="margin-top:6px">
+<tr><td>Variantes proches du dev</td><td class="r" style="color:var(--red)">11 / 500 faux</td></tr>
+<tr><td>Types absents du dev</td><td class="r" style="color:var(--red)">50 / 420 faux</td></tr>
+</table>
+<ul class="b small" style="margin-top:10px"><li>Mesuré sur des tâches générées, avec vérité connue</li><li>Écart interquartile calculé comme une étendue</li><li>« distinct carriers per depot » compté en lignes</li><li>« not of the Lyon store » lu « of the Lyon store »</li></ul>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="soft" data-anim="arbitration" style="border-left:4px solid var(--blue)"><div class="lbl blue">Règle de décision</div><div class="txt" style="margin-top:6px">Les règles historiques et les règles réécrites répondent et divergent → <b>la réponse réécrite l'emporte</b>. Sinon la réponse historique est conservée.</div></div>
+<div class="soft" data-anim="exception" style="border-left:4px solid var(--violet)"><div class="lbl violet">Limite volontaire</div><div class="txt" style="margin-top:6px">Quand les règles historiques s'abstiennent, la tâche va au LLM avec indices : y appliquer les règles réécrites a coûté 5 tables au privé (86 %).</div></div>
+<div class="soft" data-anim="improvement" style="border-left:4px solid var(--green);background:#f0fdf4"><div class="lbl green">Résultat privé, v9 → v10</div><div style="font-size:30px;font-weight:700;margin-top:4px">Tables 92 % → 96 %</div><div class="small">+2 tâches, score global 95.8 % → 97.5 %</div></div>
+</div>
+</div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>07 / 15</span></div>
+</section><section class="slide">
+<div class="tag">[ SYS.07 // FALLBACK &amp; AUTOCORRECTION ]</div><h1>Supervision du LLM Qwen2.5-Coder</h1>
+<div class="body">
+<div class="grid3">
+<div class="card"><div><span class="badge" style="background:var(--blue)">PROMPTING</span></div><div class="ttl">Contexte réduit + indices</div>
+<ul class="b small"><li>Modèle <code>Qwen2.5-Coder-1.5B</code></li><li>Schéma exact, dictionnaire, un exemple guidé</li><li><b>Indices du parseur</b> : colonnes résolues, population et lignes comptées d'une proportion, filtres</li></ul></div>
+<div class="card"><div><span class="badge" style="background:var(--amber)">EXÉCUTION</span></div><div class="ttl">Boucle auto-correctrice</div>
+<ul class="b small"><li>Timeout par thread, <code>max_time</code> pour la génération</li><li>Réparation à partir du traceback</li><li>Vote pondéré : glouton 1.5, échantillon 1.0</li><li><b>8 échantillons</b> quand ≤ 4 tâches du lot restent ouvertes</li></ul></div>
+<div class="card"><div><span class="badge" style="background:var(--red)">CONTRÔLES</span></div><div class="ttl">Forme de la réponse</div>
+<ul class="b small"><li>Fraction, probabilité dans [0, 1]</li><li>Comptage entier, rang ≥ 1, jour 1–7</li><li>Date YYYYMMDD valide, dispersion ≥ 0</li><li>Jamais appliqué aux réponses des règles</li></ul></div>
+</div>
+<div class="grid2" style="margin-top:24px">
+<div class="soft"><span class="lbl">Effet mesuré au privé</span><div class="txt" style="margin-top:4px">Indices + 8 échantillons, v8 → v9 : tables 88 % → 92 % (94.2 → 95.8 %)</div></div>
+<div class="soft"><span class="lbl">Sécurité des contrôles</span><div class="txt" style="margin-top:4px">0 bonne réponse rejetée sur 9 811 tâches générées ; le vote n’est pas une garantie de justesse</div></div>
+</div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>08 / 15</span></div>
+</section><section class="slide v2-patches">
+<div class="head">
+<div><div class="tag">[ SYS.08 // CORRECTIFS INGÉNIERIE ]</div><h1>Robustesse : exécution et interprétation</h1></div>
+<span class="chip">8 correctifs · 2 phases</span>
+</div>
+<div class="body" style="justify-content:flex-start;padding-top:26px;gap:22px">
+<div class="v2-patch-grid">
+<div class="v2-patch-col v2-execution">
+<div class="v2-patch-header"><span class="lbl blue">PHASE 2</span><strong>Fiabiliser l'exécution</strong></div>
+<div class="v2-patch-entry"><span class="v2-patch-num">01</span><div><b>Lecture des CSV</b><p>Le <code>read_csv</code> nettoyé résiste à la réimportation de pandas.</p></div></div>
+<div class="v2-patch-entry"><span class="v2-patch-num">02</span><div><b>SmartFrame</b><p>Variantes et fautes de frappe dans les noms de colonnes.</p></div></div>
+<div class="v2-patch-entry"><span class="v2-patch-num">03</span><div><b>Budget temps interne</b><p>Génération bornée à 29 s pour préserver les 40 s du lot.</p></div></div>
+<div class="v2-patch-entry"><span class="v2-patch-num">04</span><div><b>Clés de jointure</b><p>Harmonisation des préfixes et des zéros initiaux.</p></div></div>
+</div>
+<div class="v2-patch-col v2-interpretation">
+<div class="v2-patch-header"><span class="lbl teal">PHASE 3</span><strong>Fiabiliser l'interprétation</strong></div>
+<div class="v2-patch-entry"><span class="v2-patch-num">05</span><div><b>Champs et apostrophes</b><p><code>length of stay</code> et <code>company's sites</code> sont préservés.</p></div></div>
+<div class="v2-patch-entry"><span class="v2-patch-num">06</span><div><b>Opérateurs</b><p>Comparateurs et parenthèses non prises pour un filtre.</p></div></div>
+<div class="v2-patch-entry"><span class="v2-patch-num">07</span><div><b>Milliers</b><p><code>24,000</code> et <code>1,000 kg</code> ne sont pas tronqués.</p></div></div>
+<div class="v2-patch-entry"><span class="v2-patch-num">08</span><div><b>Intérêts seuls</b><p>« Interest earned » ne désigne pas le solde final.</p></div></div>
+</div>
+</div>
+<div class="v2-patch-example">
+<div class="v2-patch-example-label">Exemple d'ambiguïté corrigée</div>
+<div class="v2-patch-example-rule"><code>no less than 5</code><span>→</span><b>≥ 5</b></div>
+<p>Un parsing erroné peut produire un nombre plausible, mais faux.</p>
+</div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>09 / 15</span></div>
+</section><section class="slide v2-eval v5-eval">
+<div class="head">
+<div><div class="tag">[ EVAL.01 // PROTOCOLE &amp; CONTRÔLES ]</div><h1>Évaluation : réussite ≠ robustesse</h1></div>
+<span class="chip">O3 · 30 % de l'oral</span>
+</div>
+<div class="body" style="justify-content:flex-start;padding-top:21px;gap:16px">
+<div class="v2-eval-stages">
+<div class="v2-eval-stage"><div class="lbl blue">01 · DEV PUBLIC</div><div><strong>180 / 180</strong><span>Développement des règles : score attendu, <b>pas un test indépendant</b>.</span></div></div>
+<div class="v2-eval-stage"><div class="lbl teal">02 · TÂCHES SYNTHÉTIQUES</div><div><strong>Non-régression</strong><span>Vérité calculée séparément ; les familles testées restent limitées.</span></div></div>
+<div class="v2-eval-stage v2-eval-stage-private"><div class="lbl blue">03 · PRIVÉ MASQUÉ</div><div><strong>120 tâches</strong><span>Score officiel ; plusieurs variantes ont été sélectionnées sur ce jeu.</span></div></div>
+</div>
+<div class="v2-eval-main">
+<div class="v2-eval-panel v2-eval-synthetic" data-anim="synth">
+<div class="lbl teal">TESTS HORS LIGNE · SANS LLM RÉEL</div>
+<h2>Tables générées</h2>
+<div class="v2-eval-result"><strong>1 548 <span>/ 1 550</span></strong><span>réponses correctes</span></div>
+<p class="v2-eval-result-note"><b>2 abstentions</b> · <b>0 réponse fausse acceptée</b></p>
+<div class="v2-eval-divider"></div>
+<div class="v2-eval-stat"><span>21 nouveaux types de Tables, deux tirages</span><b>420/420 × 2</b></div>
+<div class="v2-eval-stat"><span>Contrôles de forme sur vraies réponses</span><b>0 rejet / 9 811</b></div>
+<div class="v2-eval-subnote">Paraphrases, No-files générés et 6 505 cas de non-régression également testés.</div>
+</div>
+<div class="v2-eval-panel v2-eval-audit" data-anim="audit">
+<div class="lbl red">AUDIT À L'AVEUGLE · 232 QUESTIONS NO-FILE</div>
+<h2>Erreurs sémantiques silencieuses</h2>
+<div aria-label="85 correctes, 27 erreurs, 120 abstentions sur 232 questions" class="v2-eval-audit-bar" role="img">
+<span style="width:36.64%;background:#16a34a"></span><span style="width:11.64%;background:#dc2626"></span><span style="width:51.72%;background:#cbd5e1"></span>
+</div>
+<div class="v2-eval-legend"><span><i style="background:#16a34a"></i><b>85</b> correctes</span><span><i style="background:#dc2626"></i><b>27</b> fausses</span><span><i style="background:#cbd5e1"></i><b>120</b> abstentions</span></div>
+<div class="v2-eval-error-rate"><strong>24,1 %</strong><span>d'erreurs parmi les réponses <b>acceptées</b><br/>(27 / 112), et non parmi les 232 questions.</span></div>
+<p class="v2-eval-audit-note">Questions rédigées sans consulter les règles : certaines contraintes sont ignorées malgré un calcul exécutable.</p>
+</div>
+</div>
+<div class="v2-eval-takeaway" data-anim="eval-conclusion"><span class="lbl">À RETENIR</span><strong>Les tests synthétiques repèrent les régressions ; l'audit révèle des défauts de généralisation sémantique.</strong></div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>10 / 15</span></div>
+<div class="presenter-prompt" data-anim="prompt-eval">Question : nos bons scores résistent-ils à des formulations inédites ?</div></section><section class="slide v2-scores v3-scores v5-scores">
+<div class="head"><div><div class="tag">[ EVAL.02 // TRAJECTOIRE ]</div><h1>Où se situent les gains ? Résultats par famille</h1></div><span class="chip">120 tâches · 45 / 50 / 25</span></div>
+<div class="body" style="justify-content:flex-start;padding-top:22px;gap:16px">
+<div class="v2-score-table-wrap">
+<table class="v2-scoretable">
+<thead><tr><th>Version</th><th>No-files <span>(45, %)</span></th><th>Tables <span>(50, %)</span></th><th>Fits <span>(25, %)</span></th><th>Réussies</th><th>Score privé</th></tr></thead>
+<tbody>
+<tr class="v2-score-phase"><td colspan="6">PHASE 1 · LLM SEUL</td></tr>
+<tr class="milestone" data-anim="score-v1"><td class="version">v1</td><td>75.6</td><td>40.0</td><td>32.0</td><td>62/120</td><td class="score">51.7 %</td></tr>
+<tr class="v2-score-phase"><td colspan="6">PHASE 2 · RÈGLES D'ABORD, LLM EN REPLI</td></tr>
+<tr data-anim="score-other"><td class="version">v2</td><td>77.8</td><td>60.0</td><td>96.0</td><td>89/120</td><td class="score">74.2 %</td></tr>
+<tr data-anim="score-other"><td class="version">v3</td><td>91.1</td><td>84.0</td><td>96.0</td><td>107/120</td><td class="score">89.2 %</td></tr>
+<tr data-anim="score-other"><td class="version">v4</td><td>95.6</td><td>84.0</td><td>96.0</td><td>109/120</td><td class="score">90.8 %</td></tr>
+<tr class="milestone" data-anim="score-v5"><td class="version">v5</td><td>95.6</td><td>88.0</td><td>96.0</td><td>111/120</td><td class="score">92.5 %</td></tr>
+<tr class="v2-score-phase"><td colspan="6">PHASE 3 · ÉLARGIR ET CROISER LES RÈGLES</td></tr>
+<tr class="non-retained" data-anim="score-v5b"><td class="version">v5b <span class="v2-notretained">non retenue</span></td><td>97.8</td><td>84.0</td><td>100.0</td><td>111/120</td><td class="score">92.5 %</td></tr>
+<tr data-anim="score-other"><td class="version">v6</td><td>97.8</td><td>86.0</td><td>100.0</td><td>112/120</td><td class="score">93.3 %</td></tr>
+<tr data-anim="score-other"><td class="version">v7</td><td>97.8</td><td>88.0</td><td>100.0</td><td>113/120</td><td class="score">94.2 %</td></tr>
+<tr data-anim="score-other"><td class="version">v8</td><td>97.8</td><td>88.0</td><td>100.0</td><td>113/120</td><td class="score">94.2 %</td></tr>
+<tr class="milestone" data-anim="score-v9"><td class="version">v9</td><td>97.8</td><td>92.0</td><td>100.0</td><td>115/120</td><td class="score">95.8 %</td></tr>
+<tr class="champion" data-anim="score-v10"><td class="version">v10</td><td>97.8</td><td>96.0</td><td>100.0</td><td>117/120</td><td class="score">97.5 %</td></tr>
+</tbody>
+</table>
+</div>
+<div class="v2-score-insight" data-anim="score-insight">
+<div><span class="lbl teal">v5b : essai non retenu</span><p>Réécriture indépendante : Tables <b>84 %</b> contre <b>88 %</b> en v5.</p></div>
+<div><span class="lbl blue">v9 → v10 : +2 Tables</span><p>Le croisement des règles conduit de <b>115/120</b> à <b>117/120</b>.</p></div>
+</div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>11 / 15</span></div>
+</section><section class="slide">
+<div class="tag">[ EVAL.03 // DÉTAIL PAR FAMILLE ]</div><h1>Scores v10 sur le Private Set</h1>
+<div class="body">
+<div class="grid3 fam" style="gap:24px">
+<div class="card" style="text-align:center;padding:32px 20px"><div class="lbl teal">Fits (25 tasks)</div><div class="pct" style="margin:14px 0 6px">100%</div><div class="m" style="color:var(--mute)">25 / 25 RÉUSSIES</div><div class="delta">v1 32.0 % → v5 96.0 % → <b class="green">v10 100 %</b></div></div>
+<div class="card" style="text-align:center;padding:32px 20px"><div class="lbl blue">No-files (45 tasks)</div><div class="pct" style="margin:14px 0 6px">97.8%</div><div class="m" style="color:var(--mute)">44 / 45 RÉUSSIES</div><div class="delta">v1 75.6 % → v5 95.6 % → <b class="green">v10 97.8 %</b></div></div>
+<div class="card" style="text-align:center;padding:32px 20px"><div class="lbl amber">Tables (50 tasks)</div><div class="pct" style="margin:14px 0 6px">96.0%</div><div class="m" style="color:var(--mute)">48 / 50 RÉUSSIES</div><div class="delta">v1 40.0 % → v5 88.0 % → <b class="green">v10 96.0 %</b></div></div>
+</div>
+<div class="card" style="margin-top:28px;border-color:var(--blue);box-shadow:4px 4px 0 var(--blue);background:#eff6ff;padding:16px 22px">
+<div class="lbl blue">Solution retenue · <code>agent/agent_v10.py</code></div>
+<div class="txt" style="margin-top:6px;color:#1e3a8a">Règles historiques (v2–v5) + 21 gabarits de tables + veto + croisement avec les règles réécrites ; LLM Qwen2.5-Coder avec indices du parseur, 8 échantillons et contrôles de forme. <b>97.5 % (117/120, score privé rapporté).</b></div>
+<div class="small" style="margin-top:6px">Depuis v1 : +55 tâches. Sur la phase 3 (v5 → v10) : +1 fit, +1 sans fichier, +4 tables (indices et 8 échantillons +2, croisement +2).</div></div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>12 / 15</span></div>
+</section><section class="slide v3-negative">
+<div class="tag">[ EVAL.04 // RÉSULTATS NÉGATIFS ]</div>
+<h1>Les essais négatifs ont orienté nos choix</h1>
+<div class="body">
+<div class="grid2" style="grid-template-columns:1.3fr 1fr;gap:28px;align-items:center">
+<table class="t">
+<tr><th>Variantes testées sur v9 ou v10, non retenues</th><th class="r">Score</th></tr>
+<tr><td>Vote pondéré par l'usage des colonnes du parseur</td><td class="r">95.8</td></tr>
+<tr><td>12 échantillons, ≤ 6 tâches, second tour</td><td class="r">95.8</td></tr>
+<tr><td>Indices pour les no-files</td><td class="r">95.8</td></tr>
+<tr><td>Le LLM arbitre entre les deux jeux de règles</td><td class="r">96.7</td></tr>
+<tr><td>Règles réécrites aussi là où les règles historiques s'abstiennent</td><td class="r red">93.3</td></tr>
+<tr><td>Règles réécrites partout, avant correction (v5b)</td><td class="r red">Tables 84</td></tr>
+<tr><td>Garde après v10 : règle suspecte réduite à un vote, LLM consulté</td><td class="r">97.5</td></tr>
+</table>
+<div class="v3-lessons">
+<div class="v3-lesson" data-anim="lesson1">
+<div class="lbl blue">CONSTAT 1 · VARIANTES LLM</div>
+<div class="v3-lesson-title">Pas de gain au score agrégé</div>
+<p>Les réglages testés ne l'ont pas amélioré. Un score identique ne prouve pas que les mêmes tâches échouent.</p>
+</div>
+<div class="v3-lesson bad" data-anim="lesson2">
+<div class="lbl red">CONSTAT 2 · CROISEMENT DES RÈGLES</div>
+<div class="v3-lesson-title">Étendre les règles peut dégrader</div>
+<p>L'arbitrage LLM et la substitution systématique aux abstentions ont moins bien fonctionné que la stratégie retenue.</p>
+</div>
+<div class="v3-lesson-bottom" data-anim="lessons-summary"><b>Leçon :</b> des audits révèlent des erreurs sémantiques silencieuses. Les petits gains sur un même jeu privé restent à interpréter avec prudence.</div>
+</div>
+</div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>13 / 15</span></div>
+<div class="presenter-prompt" data-anim="prompt-negative">Que nous apprennent les expériences qui n’améliorent pas le score ?</div></section><section class="slide revised-failures v3-failures">
+<div class="tag">[ SYS.09 // POST-MORTEM ]</div>
+<h1>Trois échecs privés : ce que nous savons</h1>
+<div class="body" style="gap:18px">
+<div class="grid3" style="gap:18px">
+<div class="soft failure-count" style="border-top:4px solid #d97706"><div class="lbl amber">Tables</div><div class="count">2 / 50</div><div class="small">Deux réponses non validées</div></div>
+<div class="soft failure-count" style="border-top:4px solid #dc2626"><div class="lbl red">No-files</div><div class="count">1 / 45</div><div class="small">Une réponse non validée</div></div>
+<div class="soft failure-count" style="border-top:4px solid #0d9488"><div class="lbl teal">Fits</div><div class="count">0 / 25</div><div class="small">Toutes les tâches validées</div></div>
+</div>
+<div class="grid2" style="gap:20px;align-items:stretch">
+<div class="soft" data-anim="risk-audit" style="border-left:4px solid #dc2626;padding:20px 22px">
+<div class="lbl red">Ce que révèlent les audits</div>
+<div class="v3-audit-reference"><strong>Des erreurs sémantiques silencieuses</strong> apparaissent sur des questions sans fichier (audit : slide 10).</div>
+<div class="txt" style="margin-top:13px">Dans un test de modificateurs ajoutés à des Tables, environ <b>78 % des cas testés</b> montrent une clause ignorée.</div>
+<div class="v3-failure-lesson">Ces observations signalent des risques, pas la cause certaine des échecs privés.</div>
+</div>
+<div class="soft" data-anim="risk-unknown" style="border-left:4px solid #d97706;padding:20px 22px">
+<div class="lbl amber">Ce que l'on ne peut pas conclure</div>
+<div class="txt" style="margin-top:10px"><b>Énoncés privés masqués :</b> impossible d'identifier la cause exacte des trois échecs.</div>
+<div class="txt" style="margin-top:11px"><b>Sélection :</b> plusieurs variantes comparées sur le même privé, d'où un risque d'optimisme.</div>
+<div class="txt" style="margin-top:11px"><b>Ingénierie :</b> exécution du Python généré par thread avec état partagé ; isolation perfectible.</div>
+</div>
+</div>
+<div class="v3-bottom-line" data-anim="risk-conclusion">Le nombre d'échecs privés est connu ; leur mécanisme exact ne l'est pas.</div>
+</div>
+<div class="foot"><span>DS-HARNESS</span><span>14 / 15</span></div>
+<div class="presenter-prompt" data-anim="prompt-risk">Trois échecs connus : peut-on en identifier les causes ?</div></section><section class="slide dark">
+<div class="m" style="color:#60a5fa;font-size:12.5px;font-weight:700">// 05_PERSPECTIVES_AND_CLOSE</div>
+<h1 style="font-size:40px;color:#f8fafc;margin-top:12px">Recommandations &amp; Étape Suivante</h1>
+<div class="grid3" style="margin-top:34px">
+<div class="kpi"><div class="lbl" style="color:#60a5fa">01. Ablation LLM sur GPU</div><div style="font-size:16px;color:#cbd5e1;margin-top:10px;line-height:1.45">Comparer le LLM seul, les règles seules et l’hybride sur des tâches à réponse connue.</div></div>
+<div class="kpi"><div class="lbl" style="color:#2dd4bf">02. Audit sémantique indépendant</div><div style="font-size:16px;color:#cbd5e1;margin-top:10px;line-height:1.45">Générer des formulations adversariales inédites ; mesurer erreurs acceptées et abstentions.</div></div>
+<div class="kpi"><div class="lbl" style="color:#fbbf24">03. Robustesse d’exécution</div><div style="font-size:16px;color:#cbd5e1;margin-top:10px;line-height:1.45">Isoler le code généré et mesurer mémoire, latence, erreurs et conformité au runtime.</div></div>
+</div>
+<div style="flex:1;display:flex;align-items:center">
+<div class="grid4" style="width:100%">
+<div style="border-left:3px solid #2563eb;padding-left:16px"><div style="font-size:34px;font-weight:700;color:#f8fafc">97.5 %</div><div class="small" style="color:#94a3b8">au private leaderboard (117/120)</div></div>
+<div style="border-left:3px solid #0d9488;padding-left:16px"><div style="font-size:34px;font-weight:700;color:#f8fafc">+55</div><div class="small" style="color:#94a3b8">tâches réussies de v1 (62) à v10 (117)</div></div>
+<div style="border-left:3px solid #d97706;padding-left:16px"><div style="font-size:34px;font-weight:700;color:#f8fafc">1 548</div><div class="small" style="color:#94a3b8">bonnes réponses / 1 550 tables générées ; 2 abstentions</div></div>
+<div style="border-left:3px solid #dc2626;padding-left:16px"><div style="font-size:34px;font-weight:700;color:#f8fafc">3</div><div class="small" style="color:#94a3b8">tâches privées encore manquées</div></div>
+</div>
+</div>
+<div style="border-top:1px solid var(--dline);padding-top:28px;text-align:center;font-size:22px;font-weight:600;color:#f1f5f9">Merci pour votre attention — Place aux questions (10 min)</div>
+<div class="foot"><span>github.com/Dave78300/ML_project_DS-harness</span><span>15 / 15</span></div>
+</section></div></div><div aria-label="Commandes de la présentation" id="presenterBar" role="toolbar">
+<button id="btnPrev" title="Étape précédente · Flèche gauche" type="button">← Précédent</button>
+<span aria-live="polite" id="slideCounter">01 / 15</span>
+<span aria-live="polite" id="stepCaption">Vue complète</span>
+<button id="btnAll" title="Afficher toutes les informations de la diapositive (T)" type="button">Tout afficher</button>
+<button id="btnNext" title="Étape suivante · Espace ou flèche droite" type="button">Suivant →</button>
+<button id="btnFull" title="Plein écran (F)" type="button">Plein écran</button>
+<button id="btnHelp" title="Aide (?)" type="button">?</button>
+</div>
+<div aria-label="Aide à la présentation" aria-modal="true" hidden="" id="helpDialog" role="dialog">
+<div class="help-card"><h2>Mode présentation</h2>
+<p><b>Espace, →, clic sur la slide :</b> révéler l’étape suivante, puis passer à la diapositive suivante.</p>
+<p><b>← :</b> revenir à l’étape précédente. <b>N / B :</b> aller directement à la slide suivante / précédente.</p>
+<p><b>T :</b> afficher tout le contenu de la slide (utile si on saute une animation).</p>
+<p><b>F :</b> plein écran. <b>Home / End :</b> début / fin. <b>Échap :</b> fermer l’aide ou sortir du plein écran.</p>
+<p>Les cartes révélées restent à leur place. Certaines sont temporairement estompées pour guider l'attention et redeviennent toutes visibles à l'étape finale.</p>
+<p>La V5 statique doit rester disponible en secours, et pour le PDF officiel.</p>
+<button id="btnCloseHelp" type="button">Fermer l’aide</button>
+</div>
+</div><script>(() => {
+'use strict';
+const SEQUENCE={"3": {"title": "Historique en trois phases", "steps": [{"label": "Phase 1 · LLM seul", "muted": ["phase2", "phase3"], "focus": ["phase1"]}, {"label": "Phase 2 · Règles puis fallback", "muted": ["phase1", "phase3"], "focus": ["phase2"]}, {"label": "Phase 3 · Élargir et contrôler", "muted": ["phase1", "phase2"], "focus": ["phase3"]}, {"label": "Vue complète des trois phases"}]}, "4": {"title": "Pourquoi rule-first ?", "steps": [{"label": "Limites du LLM seul", "hidden": ["rules"], "focus": ["llm"]}, {"label": "Avantages des règles + fallback", "focus": ["rules"]}]}, "5": {"title": "Architecture", "steps": [{"label": "Pipeline global", "hidden": ["tables-heading", "tables-details"]}, {"label": "Détail du chemin des Tables"}]}, "7": {"title": "Règles croisées", "steps": [{"label": "Diagnostic · erreurs silencieuses", "hidden": ["arbitration", "exception", "improvement"], "focus": ["diagnostic"]}, {"label": "Arbitrage et exception", "hidden": ["improvement"], "focus": ["arbitration", "exception"]}, {"label": "Gain privé v9 → v10"}]}, "10": {"title": "Méthodologie d’évaluation", "steps": [{"label": "Les trois niveaux : dev, synthétique, privé", "hidden": ["synth", "audit", "eval-conclusion"], "focus": ["prompt-eval"]}, {"label": "Tests synthétiques · 1 548 / 1 550", "hidden": ["audit", "eval-conclusion", "prompt-eval"], "focus": ["synth"]}, {"label": "Audit à l’aveugle · 27 / 112", "muted": ["synth"], "focus": ["audit", "eval-conclusion"], "hidden": ["prompt-eval"]}, {"label": "Vue complète · comparaison des protocoles", "hidden": ["prompt-eval"]}]}, "11": {"title": "Gains par famille", "steps": [{"label": "Départ et limites de la réécriture v5b", "muted": ["score-v9", "score-v10", "score-other"], "focus": ["score-v1", "score-v5", "score-v5b"], "hidden": ["score-insight"]}, {"label": "Derniers gains : Tables 92 → 96 %", "muted": ["score-v1", "score-v5", "score-v5b", "score-other"], "focus": ["score-v9", "score-v10"], "hidden": ["score-insight"]}, {"label": "Vue complète des onze versions"}]}, "13": {"title": "Leçons des résultats négatifs", "steps": [{"label": "Tableau · alternatives testées", "hidden": ["lesson1", "lesson2", "lessons-summary"], "focus": ["prompt-negative"]}, {"label": "Constat 1 · Variantes LLM", "hidden": ["lesson2", "lessons-summary", "prompt-negative"], "focus": ["lesson1"]}, {"label": "Constat 2 · Étendre les règles peut dégrader", "muted": ["lesson1"], "hidden": ["lessons-summary", "prompt-negative"], "focus": ["lesson2"]}, {"label": "Vue complète · décision scientifique", "hidden": ["prompt-negative"]}]}, "14": {"title": "Limites et incertitudes", "steps": [{"label": "Trois échecs privés observés", "hidden": ["risk-audit", "risk-unknown", "risk-conclusion"], "focus": ["prompt-risk"]}, {"label": "Ce que révèlent les audits", "hidden": ["risk-unknown", "risk-conclusion", "prompt-risk"], "focus": ["risk-audit"]}, {"label": "Ce qu’on ne peut pas conclure", "muted": ["risk-audit"], "focus": ["risk-unknown", "risk-conclusion"], "hidden": ["prompt-risk"]}, {"label": "Vue complète des limites", "hidden": ["prompt-risk"]}]}};
+const slides=Array.from(document.querySelectorAll('#presentationStage section.slide'));
+const stage=document.getElementById('presentationStage');
+const viewport=document.getElementById('presentationViewport');
+const count=document.getElementById('slideCounter');
+const caption=document.getElementById('stepCaption');
+const prevButton=document.getElementById('btnPrev');
+const nextButton=document.getElementById('btnNext');
+const fullButton=document.getElementById('btnFull');
+const allButton=document.getElementById('btnAll');
+const help=document.getElementById('helpDialog');
+let slideIndex=0, stepIndex=0;
+function stepsFor(index){const spec=SEQUENCE[index+1];return spec?spec.steps:[{label:'Vue complète'}];}
+function calcScale(){const usableW=Math.max(200,viewport.clientWidth-24),usableH=Math.max(160,viewport.clientHeight-20);stage.style.transform='scale('+Math.min(usableW/1280,usableH/720)+')';}
+function clearAnimations(slide){for(const node of slide.querySelectorAll('[data-anim]'))node.classList.remove('anim-hidden','anim-muted','anim-focused');}
+function applyStage(){
+ const active=slides[slideIndex];
+ slides.forEach((s,i)=>{s.classList.toggle('active-slide',i===slideIndex);s.setAttribute('aria-hidden',i===slideIndex?'false':'true')});
+ clearAnimations(active);
+ const st=stepsFor(slideIndex)[stepIndex]||{label:'Vue complète'};
+ const has=(key,name)=>Array.isArray(st[key])&&st[key].includes(name);
+ for(const el of active.querySelectorAll('[data-anim]')){
+   const k=el.dataset.anim;
+   if(has('hidden',k))el.classList.add('anim-hidden');
+   else if(has('muted',k))el.classList.add('anim-muted');
+   else if(has('focus',k))el.classList.add('anim-focused');
+ }
+ const total=stepsFor(slideIndex).length;
+ count.textContent=String(slideIndex+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+'   ·   étape '+(stepIndex+1)+'/'+total;
+ caption.textContent=st.label||'Vue complète';
+ prevButton.disabled=(slideIndex===0 && stepIndex===0);
+ nextButton.disabled=(slideIndex===slides.length-1 && stepIndex===total-1);
+ allButton.disabled=(stepIndex===total-1);
+ window.__presentationState={slide:slideIndex+1,step:stepIndex,totalSteps:total,label:st.label,complete:stepIndex===total-1};
+}
+function goTo(index,step=0){slideIndex=Math.max(0,Math.min(slides.length-1,index));stepIndex=Math.max(0,Math.min(stepsFor(slideIndex).length-1,step));applyStage();}
+function next(){const max=stepsFor(slideIndex).length-1;if(stepIndex<max)stepIndex++;else if(slideIndex<slides.length-1){slideIndex++;stepIndex=0;}applyStage();}
+function previous(){if(stepIndex>0)stepIndex--;else if(slideIndex>0){slideIndex--;stepIndex=stepsFor(slideIndex).length-1;}applyStage();}
+function revealAll(){stepIndex=stepsFor(slideIndex).length-1;applyStage();}
+function openHelp(){help.hidden=false;document.getElementById('btnCloseHelp').focus();}
+function closeHelp(){help.hidden=true;}
+prevButton.addEventListener('click',previous);
+nextButton.addEventListener('click',next);
+allButton.addEventListener('click',revealAll);
+fullButton.addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});});
+document.getElementById('btnHelp').addEventListener('click',openHelp);
+document.getElementById('btnCloseHelp').addEventListener('click',closeHelp);
+help.addEventListener('click',e=>{if(e.target===help)closeHelp();});
+stage.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(!help.hidden)return;next();});
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!help.hidden){closeHelp();e.preventDefault()}return;}
+ if(!help.hidden)return;
+ const k=e.key.toLowerCase();
+ if(['arrowright',' ','pagedown','enter'].includes(k)){e.preventDefault();next();}
+ else if(['arrowleft','pageup','backspace'].includes(k)){e.preventDefault();previous();}
+ else if(k==='n'){e.preventDefault();goTo(slideIndex+1,0);}
+ else if(k==='b'){e.preventDefault();goTo(slideIndex-1,0);}
+ else if(k==='t'){e.preventDefault();revealAll();}
+ else if(k==='f'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});}
+ else if(k==='?'){e.preventDefault();openHelp();}
+ else if(k==='home'){e.preventDefault();goTo(0,0);}
+ else if(k==='end'){e.preventDefault();goTo(slides.length-1,stepsFor(slides.length-1).length-1);}
+});
+window.addEventListener('resize',calcScale);
+window.addEventListener('beforeprint',()=>{});
+window.presentationAPI={next,previous,goTo,revealAll,stepsFor};
+document.body.classList.add('presentation-active');
+calcScale();goTo(0,0);
+})();</script></body>
 </html>
