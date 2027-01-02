@@ -1,6 +1,7 @@
 """Run the no-file rules of an agent file on the blind audit sets, without the model.
 
 Usage:  python audit/run_nofile_audit.py agent/agent_v10.py
+        python audit/run_nofile_audit.py agent/agent_v11.py
         python audit/run_nofile_audit.py agent/experiments/agent_v10_guard.py
 
 For each set it prints how many variants the rules answer correctly, answer wrongly, or leave to the LLM. With the
@@ -17,6 +18,7 @@ A = importlib.util.module_from_spec(spec)
 with contextlib.redirect_stdout(io.StringIO()):
     spec.loader.exec_module(A)
 guarded = hasattr(A, "calc_rules_guarded")
+chain = getattr(A, "_ng_nofile_chain", None)          # v11: strict templates first, then the v10 rules
 
 for name, tasks in (("audit 1", nofile_audit_1.T), ("audit 2", nofile_audit_2.T)):
     count = collections.Counter()
@@ -25,7 +27,7 @@ for name, tasks in (("audit 1", nofile_audit_1.T), ("audit 2", nofile_audit_2.T)
         if A._THOUSANDS_RE.search(obj):
             obj = A._norm_thousands(obj)
         try:
-            value, flagged = A.calc_rules_guarded(obj) if guarded else (A.calc_rules(obj), False)
+            value, flagged = chain(obj) if chain else A.calc_rules_guarded(obj) if guarded else (A.calc_rules(obj), False)
         except Exception:
             value, flagged = None, False
         if value is None or not math.isfinite(value):
